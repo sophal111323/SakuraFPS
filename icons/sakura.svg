@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 -34 70 70">
+  <defs>
+    <linearGradient id="bloom" x1="0" x2=".45" y2="1">
+      <stop stop-color="#ffd6f7"/><stop offset=".29" stop-color="#caadff"/>
+      <stop offset=".6" stop-color="#9461fa"/><stop offset="1" stop-color="#6721df"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="1" y2=".25">
+      <stop stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/>
+    </linearGradient>
+    <g id="petal">
+      <path d="M0 4C-6 0-21-16-10-29Q-6-34 0-28Q5-34 10-29C21-18 8 1 0 4" fill="url(#bloom)"/>
+      <path d="M0-28Q6-33 10-28C17-19 9-9 1-3C8-14 7-22 0-28" fill="url(#fold)"/>
+    </g>
+  </defs>
+  <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+  <circle r="10" fill="#7434df"/>
+  <path fill="white" d="M-4 -8Q-6 -9 -6 -6V6Q-6 9 -4 8L8 1.6Q10 0 8 -1.6Z"/>
+</svg>

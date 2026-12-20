@@ -1,0 +1,5 @@
+# Keep text files identical across platforms for the offline asset hashes.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.mp4 binary

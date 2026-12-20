@@ -1,0 +1,9 @@
+/screenshots/
+/method-api/
+*.mp4
+!/sample/test-60fps.mp4
+.env
+.env.*
+node_modules/
+Thumbs.db
+.DS_Store

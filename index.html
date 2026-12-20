@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self'; media-src blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ff">
+  <meta name="description" data-en-content="Prepare MP4 videos on your device with SakuraFPS and verify the original video frames." content="រៀបចំវីដេអូ MP4 នៅលើឧបករណ៍របស់អ្នកដោយប្រើ SakuraFPS និងផ្ទៀងផ្ទាត់ហ្វ្រេមវីដេអូដើម។">
+  <title data-en="SakuraFPS · Prepare MP4 videos">SakuraFPS · រៀបចំវីដេអូ MP4</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/sakura.svg">
+  <link rel="apple-touch-icon" href="./icons/app-192.png">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="./js/app.js" type="module"></script>
+  <script src="./js/blossoms.js" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.4 9a2.7 2.7 0 1 1 4.3 2.2c-1.2.8-1.7 1-1.7 2.3M12 16.8v.1"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18.5V6a2 2 0 0 1 2-2h4l2.5 2.6H19a2 2 0 0 1 2 2V10M3.3 18.8l2.1-7a2 2 0 0 1 1.9-1.5H21a1.3 1.3 0 0 1 1.3 1.7l-2 6a2.4 2.4 0 0 1-2.3 1.8H5a2 2 0 0 1-2-2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.4" y="10" width="15.2" height="11.2" rx="2.4"/><path d="M7.4 10V7a4.6 4.6 0 0 1 9.2 0v3M12 14.5v2.2"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.2c2 1.5 5.2 2.6 8 3.1v6c0 4.7-2.8 8-8 10.5-5.2-2.5-8-5.8-8-10.5v-6c2.8-.5 6-1.6 8-3.1Z"/><path d="m8.6 11.9 2.3 2.3 4.6-5"/></symbol>
+    <symbol id="reduce" viewBox="0 0 24 24"><path d="M4 9h5V4M3 3l6 6M20 9h-5V4m6-1-6 6M4 15h5v5m-6 1 6-6m11 0h-5v5m6 1-6-6"/></symbol>
+    <symbol id="clap" viewBox="0 0 24 24"><path d="M3 9.5h18V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0-1-4L19.4 2 21 6 3 9.5Zm3.8-5L10 8m2.4-4.7L16 7"/><path d="m10 13 4 2.4-4 2.4Z" fill="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M8 10H5v11h14V10h-3"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M8 16 20 4M11 4h9v9M6 6H4v14h14v-2"/></symbol>
+  </svg>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="petal-field"></div>
+    <div class="sakura-air"><i></i><i></i><i></i></div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <div class="wordmark"><img src="./icons/sakura.svg" width="38" height="38" alt="">Sakura<span>FPS</span></div>
+      <button id="language" class="minimal" type="button" lang="en" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span>English</span>
+      </button>
+      <div class="nav-actions" hidden>
+        <button type="button" id="offline" class="state" data-en-title="Offline settings" title="ការកំណត់សម្រាប់ប្រើក្រៅបណ្ដាញ"><span class="light"></span><span id="offline-text" data-en="Checking…" aria-live="polite">កំពុងពិនិត្យ…</span></button>
+        <button type="button" id="help" class="minimal" data-en-label="How it works" aria-label="របៀបប្រើ"><svg><use href="#help-icon"/></svg><span data-en="How it works">របៀបប្រើ</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" data-view="choose">
+    <div class="intro">
+      <div class="floral" aria-hidden="true">
+        <span class="blossom"><i></i></span>
+        <span class="blossom small"><i></i></span>
+        <i class="pollen"></i><i class="pollen"></i><i class="pollen"></i>
+      </div>
+      <h1 class="wordmark" lang="en"><img src="./icons/sakura.svg" width="72" height="72" alt="">Sakura<span>FPS</span></h1>
+      <p data-en="Choose a video, press Start, then download your finished file.">ជ្រើសរើសវីដេអូ ចុចចាប់ផ្តើម រួចទាញយកឯកសារដែលបានរួចរាល់</p>
+    </div>
+    <noscript>ឧបករណ៍នេះត្រូវការ JavaScript។ សូមបើក JavaScript រួចបើកទំព័រនេះម្ដងទៀតតាម HTTPS ឬ localhost។</noscript>
+    <ol class="steps" data-en-label="Video preparation steps" aria-label="ជំហានរៀបចំវីដេអូ">
+      <li aria-current="step" data-en="Video"><span><b>1</b><svg aria-hidden="true"><use href="#tick"/></svg></span>វីដេអូ</li>
+      <li data-en="Method"><span><b>2</b><svg aria-hidden="true"><use href="#tick"/></svg></span>វិធីរៀបចំ</li>
+      <li data-en="Download"><span><b>3</b><svg aria-hidden="true"><use href="#tick"/></svg></span>ទាញយក</li>
+    </ol>
+    <div class="workspace">
+      <section id="source" data-en-label="Source video" aria-label="វីដេអូដើម">
+        <input id="file" type="file" accept="video/mp4,.mp4" hidden>
+        <button type="button" id="picker">
+          <span class="art" aria-hidden="true"></span>
+          <span class="reticle" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="choose" data-en="Choose video"><svg><use href="#folder"/></svg>ជ្រើសរើសវីដេអូ</span>
+          <span class="hint" data-en="or drag and drop an MP4 here">ឬអូសឯកសារ MP4 មកទម្លាក់នៅទីនេះ</span>
+        </button>
+        <div class="selected" id="selected" hidden>
+          <div class="filename">
+            <strong id="name" dir="auto"></strong>
+            <button class="minimal" type="button" id="replace" data-en="Replace">ប្ដូរ</button>
+            <button class="icon-button" type="button" id="clear" data-en-label="Remove source video" aria-label="ដកវីដេអូដើមចេញ"><svg><use href="#close"/></svg></button>
+          </div>
+          <video id="original" controls playsinline muted preload="metadata" data-en-label="Source video preview" aria-label="មើលវីដេអូដើមជាមុន"></video>
+          <p class="video-note" id="source-note" hidden></p>
+          <button type="button" class="summary" id="details" aria-controls="metadata" aria-expanded="false"><span id="quick"></span><span data-en="Details ">ព័ត៌មានលម្អិត <b aria-hidden="true">+</b></span></button>
+          <dl id="metadata"></dl>
+        </div>
+      </section>
+      <section class="settings panel" data-en-label="Video preparation settings" aria-label="ការកំណត់សម្រាប់រៀបចំវីដេអូ">
+        <div class="showpiece" aria-hidden="true">
+          <div class="film-stack">
+            <i></i><i></i>
+            <i class="film-face"><svg viewBox="0 0 36 36"><path d="M10 6Q10 3 13 5L32 16Q35 18 32 20L13 31Q10 33 10 30Z"/></svg></i>
+            <span class="mini-sakura"></span>
+            <span class="shine"></span>
+          </div>
+        </div>
+        <fieldset id="methods">
+          <legend data-en="Preparation method"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h4m5 0h9"/><circle cx="8.5" cy="6" r="2.25"/><circle cx="15.5" cy="12" r="2.25"/><circle cx="9.5" cy="18" r="2.25"/></svg>វិធីរៀបចំវីដេអូ</legend>
+          <label class="option">
+            <input type="radio" name="method" value="obx" id="obx" checked>
+            <img class="method-logo" src="./icons/sakura.svg" width="40" height="40" alt="">
+            <span><strong>SakuraFPS</strong><small id="obx-description" aria-live="polite"></small></span>
+          </label>
+        </fieldset>
+        <div class="actions">
+          <button class="primary" type="button" id="prepare" data-en="Start">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M10 8.6 15.6 12 10 15.4Z" fill="currentColor" stroke-width="1.6"/>
+            </svg>ចាប់ផ្ដើម</button>
+        </div>
+      </section>
+    </div>
+    <p class="message" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section class="render-card panel" id="job" aria-labelledby="job-title" hidden>
+      <div class="render-top">
+        <span class="active-tag"><i aria-hidden="true"></i><span id="job-kind"></span></span>
+        <span class="clock" role="timer" data-en-label="Elapsed time" aria-label="រយៈពេលដែលបានចំណាយ">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+          <span id="elapsed">00:00</span>
+        </span>
+      </div>
+      <div class="render-center">
+        <div class="orbit" aria-hidden="true">
+          <div class="satellite"></div>
+          <div class="rosette">
+            <svg viewBox="0 0 100 116">
+              <defs>
+                <radialGradient id="silk" cx=".48" cy="1" r=".97">
+                  <stop stop-color="#8539bc"/><stop offset=".32" stop-color="#b57ef2"/>
+                  <stop offset=".69" stop-color="#ecc3fc"/><stop offset=".9" stop-color="#ffcae2"/>
+                  <stop offset="1" stop-color="#fff3fa"/>
+                </radialGradient>
+                <linearGradient id="shine" x1="0" y1="0" x2=".3" y2="1">
+                  <stop stop-color="#fff"/><stop offset=".67" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="crease">
+                  <stop stop-color="#fffdff" stop-opacity="0"/>
+                  <stop offset=".5" stop-color="#fff" stop-opacity=".8"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g id="sakura-petal">
+              <path fill="url(#silk)" stroke="#f8b4de" stroke-width="1.2" d="M49 114C34 98 1 76 2 43 3 22 12 4 30 3 39 3 42 14 48 15 54 16 58 3 70 4 88 4 101 23 97 50 94 76 69 94 49 114Z"/>
+              <path fill="url(#shine)" d="M9 51Q5 23 23 11C38 2 41 28 55 17 33 48 9 61 42 100Q16 80 9 51"/>
+              <path fill="url(#shine)" d="M69 7C92 8 100 48 77 74Q98 26 69 7"/>
+              <path fill="url(#crease)" d="M49 111Q32 57 50 16 43 57 49 111M54 107Q93 67 84 28 88 69 54 107"/>
+              <path fill="none" stroke="#fff" stroke-width="1" opacity=".5" d="M49 107Q56 57 67 34M48 104Q24 56 20 33M54 99Q73 75 78 51"/>
+              </g>
+            </svg>
+            <svg viewBox="0 0 100 116"><use href="#sakura-petal"/></svg>
+            <svg viewBox="0 0 100 116"><use href="#sakura-petal"/></svg>
+            <svg viewBox="0 0 100 116"><use href="#sakura-petal"/></svg>
+            <svg viewBox="0 0 100 116"><use href="#sakura-petal"/></svg>
+          </div>
+        </div>
+        <h2 id="job-title" tabindex="-1"></h2>
+        <p data-en="Keep this tab open until your video is ready.">សូមបើកផ្ទាំងនេះទុករហូតដល់វីដេអូរួចរាល់។</p>
+        <div class="meter">
+          <div class="jobline"><span id="phase" role="status" aria-live="polite"></span><strong id="percent"></strong></div>
+          <progress max="1" id="progress" data-en-label="Video preparation progress" aria-label="វឌ្ឍនភាពនៃការរៀបចំវីដេអូ"></progress>
+        </div>
+        <div class="render-file"><svg aria-hidden="true"><use href="#clap"/></svg><bdi id="job-name"></bdi></div>
+      </div>
+      <div class="metrics" id="job-metrics">
+        <div><strong id="job-size"></strong><span data-en="File size">ទំហំឯកសារ</span></div>
+        <div><strong id="job-duration"></strong><span data-en="Duration">រយៈពេល</span></div>
+        <div><strong id="job-rate"></strong><span data-en="Frame rate">អត្រាហ្វ្រេម</span></div>
+      </div>
+      <button type="button" id="cancel" class="secondary" hidden data-en="Cancel"><svg aria-hidden="true"><use href="#close"/></svg>បោះបង់</button>
+    </section>
+    <section class="result panel" id="result" aria-labelledby="result-heading" hidden>
+      <div class="result-top">
+        <span class="verified-mark" aria-hidden="true"><svg><use href="#tick"/></svg></span>
+        <div>
+          <h2 id="result-heading" tabindex="-1"></h2>
+          <p id="result-name" dir="auto"></p>
+        </div>
+        <button type="button" id="discard" class="icon-button" data-en-label="Dismiss result" aria-label="ដកលទ្ធផលចេញ"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="result-content">
+        <div>
+          <video controls muted playsinline preload="metadata" id="output" data-en-label="Prepared video preview" aria-label="មើលវីដេអូដែលបានរៀបចំជាមុន"></video>
+          <p class="video-note" id="output-note" hidden></p>
+        </div>
+        <div class="result-details">
+          <div class="save-line">
+            <a id="save" class="primary" download data-en="Download MP4"><svg><use href="#save-icon"/></svg>រក្សាទុក MP4</a>
+            <button id="share" class="secondary" type="button" hidden data-en="Share"><svg><use href="#share-icon"/></svg>ចែករំលែក</button>
+          </div>
+          <button type="button" class="minimal" id="choose-next" data-en="Choose another video"><svg aria-hidden="true"><use href="#folder"/></svg>ជ្រើសរើសវីដេអូថ្មី</button>
+          <p class="message" id="share-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap credits">
+    <p lang="en"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 8-5 4 5 4m10-8 5 4-5 4M14.5 4l-5 16"/></svg>Developed by <a href="https://t.me/thephal" target="_blank" rel="noopener noreferrer">SakuraAPI</a></p>
+    <small data-en="© 2026 SakuraFPS. All rights reserved.">© 2026 SakuraFPS. រក្សាសិទ្ធិគ្រប់យ៉ាង។</small>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="modal-title"><h2 id="guide-title">របៀបប្រើ</h2><button type="button" id="close-guide" data-en-label="Close" aria-label="បិទ" class="icon-button"><svg><use href="#close"/></svg></button></div>
+    <div id="about">
+      <p><span data-en="Choose an MP4 on your device and press ">ជ្រើសរើសឯកសារ MP4 នៅលើឧបករណ៍របស់អ្នក រួចចុច </span><b data-en="Start">ចាប់ផ្ដើម</b><span data-en=". Review and save the result before uploading it. Your original file stays unchanged.">។ ពិនិត្យលទ្ធផល ហើយរក្សាទុកមុននឹងបង្ហោះដោយខ្លួនឯង។ ឯកសារដើមរបស់អ្នកនៅដដែល។</span></p>
+      <h3>SakuraFPS</h3>
+      <p data-en="Use a standard, unencrypted, non-fragmented MP4 with mono or stereo AAC-LC audio. SakuraFPS replaces the last four AAC samples of the first audio track and sets the MP4 comment to SakuraFPS. Some players may have trouble at the end of the video. SakuraFPS checks the video data byte by byte.">សូមប្រើឯកសារ MP4 ស្តង់ដារដែលមិនបានអ៊ិនគ្រីប ឬបំបែកជាផ្នែកៗ ហើយមានសំឡេង AAC-LC មួយឆានែល ឬពីរឆានែល។ SakuraFPS កែសំណាក AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ ហើយកំណត់មតិយោបល់ក្នុងឯកសារ MP4 ជា SakuraFPS។ កម្មវិធីខ្លះអាចមានបញ្ហាពេលចាក់ដល់ចុងវីដេអូ។ SakuraFPS ផ្ទៀងផ្ទាត់ទិន្នន័យវីដេអូម្ដងមួយបៃ។</p>
+      <p data-en="SakuraFPS cannot restore detail lost in an earlier export, add real frames, or control how TikTok or other platforms re-encode your video.">គ្មានវិធីណាអាចស្ដារព័ត៌មានលម្អិតដែលបាត់បង់ពេលនាំចេញពីមុន បន្ថែមហ្វ្រេមពិត ឬគ្រប់គ្រងរបៀបដែល TikTok ឬវេទិកាផ្សេងទៀតអ៊ិនកូដវីដេអូរបស់អ្នកឡើងវិញបានទេ។</p>
+    </div>
+    <div id="cache-info" hidden>
+      <p id="offline-detail"></p>
+      <p data-en="Open this page online over HTTPS or localhost. Once the app is ready for offline use, you can visit the same address without an internet connection.">នៅពេលមានអ៊ីនធឺណិត សូមបើកទំព័រនេះតាម HTTPS ឬ localhost។ រង់ចាំរហូតដល់ឃើញ «ប្រើបានក្រៅបណ្ដាញ»។ បន្ទាប់មក អ្នកអាចបើកអាសយដ្ឋានដដែលបាន ទោះគ្មានអ៊ីនធឺណិតក៏ដោយ។</p>
+      <p data-en="Only app files are cached. Your videos and their details stay on your device and are excluded from the app cache. Save your video before closing this page.">មានតែឯកសាររបស់កម្មវិធីប៉ុណ្ណោះដែលត្រូវបានរក្សាទុកក្នុងឃ្លាំងផ្ទុកបណ្ដោះអាសន្ន។ វីដេអូ និងព័ត៌មានលម្អិតអំពីឯកសាររបស់អ្នកមិនត្រូវបានផ្ញើទៅម៉ាស៊ីនមេ ឬរក្សាទុកក្នុងឃ្លាំងផ្ទុកបណ្ដោះអាសន្នរបស់កម្មវិធីទេ។ សូមរក្សាទុកលទ្ធផលមុនពេលបិទទំព័រ។</p>
+      <button type="button" class="secondary" id="retry" data-en="Check offline files">ពិនិត្យឯកសារសម្រាប់ប្រើក្រៅបណ្ដាញ</button>
+    </div>
+  </dialog>
+</body>
+</html>
