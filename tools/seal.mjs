@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const hash=body=>createHash('sha256').update(body).digest('hex');
-const files=['index.html','app.webmanifest'];
+const files=['index.html','app.webmanifest','vendor/ffmpeg-core.js','vendor/ffmpeg-core.wasm'];
 for(const dir of ['css','icons','js']) {
   for(const name of readdirSync(new URL(dir+'/',root)).sort()) files.push(dir+'/'+name);
 }

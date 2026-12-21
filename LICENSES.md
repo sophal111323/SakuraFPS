@@ -4,6 +4,10 @@
 
 The SakuraFPS interface, custom blossom logo, local icons, original illustrated landscape, MP4 parser, verifier, remuxer, WebCodecs integration, service worker and maintenance utilities were created for this project. No external fonts or stock images are needed. No public open-source license is assigned to the owner's original project files here.
 
+## Local video converter
+
+The files `vendor/ffmpeg-core.js` and `vendor/ffmpeg-core.wasm` are the unmodified ESM distribution of [@ffmpeg/core 0.12.10](https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10) by Jerome Wu and contributors. The package declares GPL-2.0-or-later. It includes FFmpeg 5.1.4 and third-party codecs. See [the bundled GPL text](vendor/COPYING.GPLv2), [the upstream project and build scripts](https://github.com/ffmpegwasm/ffmpeg.wasm) and [FFmpeg source](https://github.com/FFmpeg/FFmpeg/tree/n5.1.4).
+
 ## Standalone Editing News (OBX)
 
 The active app uses the project’s own `js/obx.js` with the local MP4 parser and verifier. It writes the comment `SakuraFPS`. The parser also recognizes older exports to prevent a second patch.

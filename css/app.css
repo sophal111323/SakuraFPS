@@ -499,7 +499,9 @@ main[data-view="choose"] .workspace {margin-inline:auto}
   content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;
   z-index:-1;background:radial-gradient(ellipse at 50% 0%,#e9dbff8c,transparent 60%)
 }
-.settings .option {cursor:default}
+.method-logo.bolt {background:linear-gradient(145deg,#fff,#f6e8ff)}
+.option:has(#optimize:checked) small {color:#6135aa}
+.option:has(#optimize.unsupported) small {color:#81532c}
 .showpiece {display:none}
 @media(min-width:761px) {
   main.wrap {max-width:1090px}
@@ -510,8 +512,8 @@ main[data-view="choose"] .workspace {margin-inline:auto}
   :is(.workspace,.result-content) {gap:22px}
   .settings {justify-content:center}
   .showpiece {
-    perspective:600px;display:grid;place-items:center;min-height:112px;
-    flex:1;margin:0 0 20px;pointer-events:none
+    perspective:600px;display:grid;place-items:center;min-height:88px;
+    flex:1;margin:0 0 14px;scale:.84;pointer-events:none
   }
   .film-stack,.film-stack i,.shine,.mini-sakura {position:absolute;transform-style:preserve-3d}
   .film-stack {
@@ -550,7 +552,7 @@ main[data-view="choose"] .workspace {margin-inline:auto}
   .intro .blossom:not(.small) {width:99px}
   .steps {margin-bottom:18px}
   .workspace #picker {min-height:336px}
-  .showpiece {min-height:92px;margin-bottom:14px;scale:.84}
+  .showpiece {min-height:74px;margin-bottom:14px;scale:.72}
   .settings {padding-block:17px}
 }
 @media(max-width:760px) {

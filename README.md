@@ -1,6 +1,6 @@
 # SakuraFPS
 
-A static, on-device MP4 preparation tool. The folder is ready to serve. There is no package installation, backend, API key, database, FFmpeg runtime, WebAssembly or build step.
+SakuraFPS prepares MP4 downloads from local videos. There is no upload, server-side conversion, package installation or build step. The browser uses native media APIs and a bundled single-thread FFmpeg WebAssembly converter.
 
 ## Run SakuraFPS locally
 
@@ -12,15 +12,31 @@ node tools/serve.mjs
 
 Open [SakuraFPS on port 8080](http://127.0.0.1:8080/). The interface defaults to Khmer. Use the language button in the top right to switch to English. The browser remembers your choice.
 
-1. Choose an MP4, or try the generated clip in `sample/test-60fps.mp4`.
+1. Choose a video, or try the generated MP4 in `sample/test-60fps.mp4`.
 2. Click **ចាប់ផ្ដើម** or **Start**. SakuraFPS processes the file on your device.
 3. Preview the result and choose **Download MP4** before closing the tab.
 
-The current interface offers one method. SakuraFPS keeps the encoded video, replaces the last four AAC audio samples, and writes the MP4 comment `SakuraFPS`. The output includes only video and audio tracks. Keep your original file and check the end of the audio in your player.
+**SakuraFPS** is selected by default. For compatible MP4s it keeps the encoded video, replaces the last four AAC audio samples and writes the MP4 comment `SakuraFPS`. Both methods export only video and audio. Keep the original file and check the end of the audio in your player.
+
+**SakuraFPS + Optimize** first reduces video bitrate on the device, then runs SakuraFPS on the verified intermediate MP4. It produces one download ending in `_SakuraFPS_Optimize.mp4`. The target is based on frame dimensions and frame rate, including portrait videos.
+
+| Resolution | 30 FPS | 60 FPS |
+| --- | --- | --- |
+| Up to 720p | 7 Mbps | 8 Mbps |
+| Up to 1080p | 8 Mbps | 10 Mbps |
+| Above 1080p | 10 Mbps | 10 Mbps |
+
+At or below the target, Optimize avoids re-encoding video when the stream can be copied into MP4. It can retry from the original if the measured video bitrate is too high. Simple scenes and short clips may use fewer bits. Re-encoding can lose fine detail.
+
+## Input formats and conversion
+
+- The picker accepts video files. Tested inputs include MP4, MOV, MKV, WebM, AVI, M4V, MPEG-TS, MPG, OGV, 3GP, FLV and WMV. Supported codecs depend on the browser and bundled decoders. Protected, broken and some uncommon streams cannot be converted.
+- Compatible MP4s use the existing parser, with WebCodecs for accelerated compression. The fallback reads the source through a worker, extracts the first video and audio streams, copies compatible streams or converts to H.264 and AAC, and checks the resulting MP4 before applying SakuraFPS. It adds silent AAC for silent video. Re-encoded HDR is tone-mapped to SDR. The browser may be able to convert a video even when it cannot preview it.
+- Serve the `vendor/` files alongside the app with `.wasm` mapped to `application/wasm`. The offline cache includes about 32 MB of converter assets. Conversion needs WebAssembly and workers. Software encoding can take time, especially on phones. Output memory limits and browser storage limits apply.
 
 ## Development
 
-After editing app files, run `node tools/seal.mjs` to refresh the offline manifest and `node tools/check-cache.mjs` to verify it. Run `node tools/check-tracks.mjs` with FFmpeg and FFprobe on your PATH to test extra tracks and output verification.
+After editing app files, run `node tools/seal.mjs` to refresh the offline manifest and `node tools/check-cache.mjs` to verify it. Run `node tools/check-optimize.mjs` to check the bitrate rules and the low-bitrate path. Run `node tools/check-tracks.mjs` with FFmpeg and FFprobe on your PATH to test extra tracks and output verification.
 
 The app uses the standalone processor in `js/obx.js`. The archived third-party client referenced in the historical notes is excluded from this repository. See [credits and notices](LICENSES.md) and the [previous test report](TEST-REPORT.md).
 

@@ -37,7 +37,9 @@ for(const [id,note] of [['original','source-note'],['output','output-note']]) {
   $(id).addEventListener('error',()=>{
     if(!$(id).hasAttribute('src')) return;
     $(note).hidden=false;
-    setCopy(note,'កម្មវិធីរុករកនេះមិនអាចចាក់វីដេអូជាមុនបានទេ។ សូមពិនិត្យថាកម្មវិធីចាក់វីដេអូគាំទ្រកូឌិកនេះឬអត់។','This browser cannot preview the video. Check that your player supports this codec.');
+    if(id==='original' && info && !info.obxProblem) {
+      setCopy(note,'មិនអាចមើលវីដេអូជាមុនបានទេ។ អ្នកនៅតែអាចចុច «ចាប់ផ្ដើម» បាន។','Preview unavailable. You can still press Start.');
+    } else setCopy(note,'កម្មវិធីរុករកនេះមិនអាចចាក់វីដេអូជាមុនបានទេ។ សូមពិនិត្យថាកម្មវិធីចាក់វីដេអូគាំទ្រកូឌិកនេះឬអត់។','This browser cannot preview the video. Check that your player supports this codec.');
   });
   $(id).addEventListener('play',()=>$(id==='output'?'original':'output').pause());
 }
@@ -63,6 +65,19 @@ function available() {
   $('obx').disabled=!!obxReason;
   $('obx').classList.toggle('unsupported',!!obxReason);
   $('obx-description').textContent=obxReason ? localize(...workerCopy(obxReason)) : '';
+  const plan=info?.optimize;
+  const missingEncoder=offlineMissing.some(key=>['vendor/ffmpeg-core.js','vendor/ffmpeg-core.wasm','js/formats.js'].includes(key));
+  const reason=plan?.reason||(plan?.software && missingEncoder?'The video converter is unavailable. Reconnect and reload the page.':'');
+  const optimize=$('optimize');
+  optimize.disabled=!!(obxReason||reason);
+  optimize.classList.toggle('unsupported',optimize.disabled);
+  let detail='';
+  if(!obxReason && reason) detail=localize(...workerCopy(reason));
+  else if(!obxReason && optimize.checked) {
+    if(plan?.skip) detail=info.converted?localize('បម្លែងទៅជា MP4','Convert to MP4'):localize('រក្សា Bitrate ដើម','Keep original bitrate');
+    else detail=localize('គោលដៅ ','Target ')+(plan?plan.bitrate/1e6:'7–10')+' Mbps';
+  }
+  $('optimize-description').textContent=detail;
 }
 const main=document.querySelector('main');
 const steps=document.querySelectorAll('.steps li');
@@ -79,7 +94,8 @@ function setView(view) {
 
 function showJob(job) {
   const inspecting=job.task.kind==='inspect';
-  setCopy('job-kind',inspecting?'កំពុងពិនិត្យឯកសារ':'SakuraFPS',inspecting?'Checking file':'SakuraFPS');
+  const label=job.task.mode==='optimize'?'SakuraFPS + Optimize':'SakuraFPS';
+  setCopy('job-kind',inspecting?'កំពុងពិនិត្យឯកសារ':label,inspecting?'Checking file':label);
   setCopy('job-title',inspecting?'កំពុងពិនិត្យវីដេអូ':'កំពុងរៀបចំវីដេអូ',inspecting?'Checking video':'Preparing video');
   $('job-name').textContent=job.task.file.name;
   $('job-metrics').hidden=inspecting;
@@ -109,7 +125,7 @@ function render() {
   for(const id of ['file','replace','clear','picker']) $(id).disabled=busy;
   $('job').hidden=$('cancel').hidden=!busy;
   $('prepare').hidden=busy;
-  $('prepare').disabled=busy||$('obx').disabled||!!(source&&!info);
+  $('prepare').disabled=busy||$(method()).disabled||!!(source&&!info);
   $('prepare').title=!source?localize('ជ្រើសរើសវីដេអូដើម្បីចាប់ផ្ដើម','Choose a video to get started'):'';
 }
 function progress(copy,fraction) {
@@ -141,8 +157,10 @@ function clearOutput() {
 function showResult(r,fileName) {
   clearOutput();
   result=r;
-  const name=(fileName.replace(/\.mp4$/i,'')||'video')+'_SakuraFPS.mp4';
-  const heading=r.unchanged?['ឯកសាររួចរាល់ហើយ','File ready']:r.mode==='obx'?['បានផ្ទៀងផ្ទាត់ SakuraFPS រួចរាល់','SakuraFPS export verified']:
+  const suffix=r.mode==='optimize'?'_SakuraFPS_Optimize.mp4':'_SakuraFPS.mp4';
+  const name=(fileName.replace(/\.[^.]+$/,'')||'video')+suffix;
+  const heading=r.mode==='optimize'?['SakuraFPS + Optimize រួចរាល់','SakuraFPS + Optimize ready']:
+    r.unchanged?['ឯកសាររួចរាល់ហើយ','File ready']:r.mode==='obx'?['បានផ្ទៀងផ្ទាត់ SakuraFPS រួចរាល់','SakuraFPS export verified']:
     r.mode==='compress'?['វីដេអូ H.264 រួចរាល់ហើយ','H.264 video ready']:['រួចរាល់សម្រាប់ចាក់តាមអ៊ីនធឺណិត','Ready for streaming'];
   setCopy('result-heading',...heading);
   $('result-name').textContent=name;
@@ -183,7 +201,7 @@ function run(task) {
   const job={controller:new AbortController(),task};
   active=job; message('');render();
   showJob(job);
-  progress(task.kind==='inspect'?['កំពុងពិនិត្យឯកសារ MP4…','Checking MP4…']:['កំពុងរៀបចំវីដេអូ…','Preparing video…']);
+  progress(task.kind==='inspect'?['កំពុងពិនិត្យវីដេអូ…','Checking video…']:['កំពុងរៀបចំវីដេអូ…','Preparing video…']);
   const arm=()=>{
     clearTimeout(job.watchdog);
     job.watchdog=setTimeout(()=>finish({type:'error',message:'Processing stalled. Try a shorter video or close other apps to free up memory.'}),90000);
@@ -294,7 +312,7 @@ window.addEventListener('drop',e=>{
   e.preventDefault();depth=0;$('source').classList.remove('drag');
   if(active) return;
   if(e.dataTransfer.files.length===1)select(e.dataTransfer.files[0]);
-  else message('សូមជ្រើសរើសឯកសារ MP4 តែមួយក្នុងមួយលើក។','Choose one MP4 at a time.',true);
+  else message('សូមជ្រើសរើសវីដេអូតែមួយក្នុងមួយលើក។','Choose one video at a time.',true);
 });
 function dialog(cache) {
   setCopy('guide-title',cache?'ការកំណត់សម្រាប់ប្រើក្រៅបណ្ដាញ':'របៀបប្រើ',cache?'Offline settings':'How it works');

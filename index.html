@@ -66,12 +66,12 @@
     </ol>
     <div class="workspace">
       <section id="source" data-en-label="Source video" aria-label="វីដេអូដើម">
-        <input id="file" type="file" accept="video/mp4,.mp4" hidden>
+        <input id="file" type="file" accept="video/*,.mp4,.m4v,.mkv,.mov,.webm,.avi,.wmv,.flv,.3gp,.3g2,.ts,.mts,.m2ts,.mpeg,.mpg,.ogv,.vob,.asf,.mxf,.f4v,.divx,.hevc,.h264,.h265" hidden>
         <button type="button" id="picker">
           <span class="art" aria-hidden="true"></span>
           <span class="reticle" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="choose" data-en="Choose video"><svg><use href="#folder"/></svg>ជ្រើសរើសវីដេអូ</span>
-          <span class="hint" data-en="or drag and drop an MP4 here">ឬអូសឯកសារ MP4 មកទម្លាក់នៅទីនេះ</span>
+          <span class="hint" data-en="or drag and drop a video here">ឬអូសវីដេអូមកទម្លាក់នៅទីនេះ</span>
         </button>
         <div class="selected" id="selected" hidden>
           <div class="filename">
@@ -100,6 +100,17 @@
             <input type="radio" name="method" value="obx" id="obx" checked>
             <img class="method-logo" src="./icons/sakura.svg" width="40" height="40" alt="">
             <span><strong>SakuraFPS</strong><small id="obx-description" aria-live="polite"></small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="method" value="optimize" id="optimize">
+            <svg class="method-logo bolt" viewBox="0 0 32 32" aria-hidden="true">
+              <defs><linearGradient id="bolt-fill" x2="0.35" y2="1">
+                <stop stop-color="#e4a2ff"/><stop offset=".46" stop-color="#a463fc"/><stop offset="1" stop-color="#6422cf"/>
+              </linearGradient></defs>
+              <path fill="url(#bolt-fill)" stroke="none" d="M18 2.8c1.1-1.3 3-.35 2.7 1.25L19 12h6.1c1.45 0 2.1 1.65 1.15 2.75L13.6 29.1c-1.05 1.22-3 .3-2.65-1.35L13 19.6H6.8c-1.45 0-2.1-1.7-1.12-2.8Z"/>
+              <path fill="#fff" opacity=".4" stroke="none" d="M17.8 6 8 17.6h5.6Z"/>
+            </svg>
+            <span><strong>SakuraFPS + Optimize</strong><small id="optimize-description" aria-live="polite"></small></span>
           </label>
         </fieldset>
         <div class="actions">
@@ -201,9 +212,9 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="modal-title"><h2 id="guide-title">របៀបប្រើ</h2><button type="button" id="close-guide" data-en-label="Close" aria-label="បិទ" class="icon-button"><svg><use href="#close"/></svg></button></div>
     <div id="about">
-      <p><span data-en="Choose an MP4 on your device and press ">ជ្រើសរើសឯកសារ MP4 នៅលើឧបករណ៍របស់អ្នក រួចចុច </span><b data-en="Start">ចាប់ផ្ដើម</b><span data-en=". Review and save the result before uploading it. Your original file stays unchanged.">។ ពិនិត្យលទ្ធផល ហើយរក្សាទុកមុននឹងបង្ហោះដោយខ្លួនឯង។ ឯកសារដើមរបស់អ្នកនៅដដែល។</span></p>
+      <p><span data-en="Choose a video on your device and press ">ជ្រើសរើសវីដេអូ នៅលើឧបករណ៍របស់អ្នក រួចចុច </span><b data-en="Start">ចាប់ផ្ដើម</b><span data-en=". Review and save the result before uploading it. Your original file stays unchanged.">។ ពិនិត្យលទ្ធផល ហើយរក្សាទុកមុននឹងបង្ហោះដោយខ្លួនឯង។ ឯកសារដើមរបស់អ្នកនៅដដែល។</span></p>
       <h3>SakuraFPS</h3>
-      <p data-en="Use a standard, unencrypted, non-fragmented MP4 with mono or stereo AAC-LC audio. SakuraFPS replaces the last four AAC samples of the first audio track and sets the MP4 comment to SakuraFPS. Some players may have trouble at the end of the video. SakuraFPS checks the video data byte by byte.">សូមប្រើឯកសារ MP4 ស្តង់ដារដែលមិនបានអ៊ិនគ្រីប ឬបំបែកជាផ្នែកៗ ហើយមានសំឡេង AAC-LC មួយឆានែល ឬពីរឆានែល។ SakuraFPS កែសំណាក AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ ហើយកំណត់មតិយោបល់ក្នុងឯកសារ MP4 ជា SakuraFPS។ កម្មវិធីខ្លះអាចមានបញ្ហាពេលចាក់ដល់ចុងវីដេអូ។ SakuraFPS ផ្ទៀងផ្ទាត់ទិន្នន័យវីដេអូម្ដងមួយបៃ។</p>
+      <p data-en="Choose an unprotected video. The app converts other formats to MP4 locally when needed. Silent clips get a silent AAC track. SakuraFPS replaces the last four AAC samples of the first audio track and sets the MP4 comment to SakuraFPS. Some players may have trouble at the end of the video. SakuraFPS checks the video data byte by byte.">សូមជ្រើសរើសវីដេអូដែលមិនបានអ៊ិនគ្រីប។ កម្មវិធីនឹងបម្លែងទម្រង់ផ្សេងៗទៅជា MP4 លើឧបករណ៍នេះតាមតម្រូវការ។ វីដេអូគ្មានសំឡេងនឹងទទួលបានខ្សែសំឡេង AAC ស្ងាត់។ SakuraFPS កែសំណាក AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ ហើយកំណត់មតិយោបល់ក្នុងឯកសារ MP4 ជា SakuraFPS។ កម្មវិធីខ្លះអាចមានបញ្ហាពេលចាក់ដល់ចុងវីដេអូ។ SakuraFPS ផ្ទៀងផ្ទាត់ទិន្នន័យវីដេអូម្ដងមួយបៃ។</p>
       <p data-en="SakuraFPS cannot restore detail lost in an earlier export, add real frames, or control how TikTok or other platforms re-encode your video.">គ្មានវិធីណាអាចស្ដារព័ត៌មានលម្អិតដែលបាត់បង់ពេលនាំចេញពីមុន បន្ថែមហ្វ្រេមពិត ឬគ្រប់គ្រងរបៀបដែល TikTok ឬវេទិកាផ្សេងទៀតអ៊ិនកូដវីដេអូរបស់អ្នកឡើងវិញបានទេ។</p>
     </div>
     <div id="cache-info" hidden>

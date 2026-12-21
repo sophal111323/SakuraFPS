@@ -7,13 +7,26 @@ const colorWarning='Use limited-range BT.709 SDR video. HDR, wide-gamut and unce
 const hex=n=>n.toString(16).padStart(2,'0').toUpperCase();
 const micros=(t,scale)=>Math.round(t*1000000/scale);
 function decoderConfig(v) {
-  return {codec:'avc1.'+Array.from(v.config.subarray(1,4),hex).join(''),
-    codedWidth:v.width,codedHeight:v.height,description:v.config};
+  const config={codedWidth:v.width,codedHeight:v.height};
+  const c=v.config;
+  // AV1 and VP9 use in-band headers. AVC and HEVC samples in MP4 need
+  // their length-prefixed decoder configuration records.
+  if(v.tag==='av01' && c?.length>=4 && !(c[2]&64)) {
+    const level=String(c[1]&31).padStart(2,'0');
+    return {...config,codec:'av01.'+(c[1]>>5)+'.'+level+(c[2]&128?'H':'M')+'.08'};
+  }
+  if(v.tag==='vp09' && c?.length>=8 && c[6]>>4===8) {
+    return {...config,codec:'vp09.'+String(c[4]).padStart(2,'0')+'.'+String(c[5]||10).padStart(2,'0')+'.08'};
+  }
+  if(['hvc1','hev1'].includes(v.tag) && c?.length>=23 && (c[1]&31)===1) {
+    const codec=v.tag+'.1.6.'+(c[1]&32?'H':'L')+c[12]+'.'+hex(c[6]);
+    return {...config,codec,description:c};
+  }
+  check(['avc1','avc3'].includes(v.tag) && c && [66,77,100].includes(c[1]),'This video needs software conversion.');
+  return {...config,codec:v.tag+'.'+Array.from(c.subarray(1,4),hex).join(''),description:c};
 }
 function parameters(m) {
   const v=m.video, a=m.audio[0], c=v.color;
-  check(v.tag==='avc1' && v.config && [66,77,100].includes(v.config[1]),
-    'Compression requires 8-bit H.264 (AVC) input.');
   check(!v.hasHDR && !v.unusualColor && (!c || (c.primaries===1 && c.transfer===1 && c.matrix===1 && !c.fullRange)),colorWarning);
   check(v.square && v.width%2===0 && v.height%2===0,'Compression needs even dimensions and square pixels without cropping.');
   check(m.audio.length<=1 && (!a||a.compatible),'Compression can copy one mono or stereo AAC-LC track, or a silent video.');
@@ -37,7 +50,7 @@ async function encoderConfig(v,target) {
     [41,8192,245760,50000],[42,8704,522240,50000],[50,22080,589824,135000],
     [51,36864,983040,240000],[52,36864,2073600,240000]];
   const level=levels.find(([,max,rate,kbps])=>mb<=max && mb*v.peak<=rate && bitrate<=kbps*1000);
-  check(level,'Use the 1080p limit or a lower target size for this frame rate.');
+  check(level,'This device cannot optimize the original resolution and frame rate.');
   for(const profile of ['6400','4D00','42E0']) {
     const config={codec:'avc1.'+profile+hex(level[0]),width,height,bitrate,framerate:v.fps,
       bitrateMode:'variable',latencyMode:'quality',avc:{format:'avc'}};
@@ -58,7 +71,7 @@ function inputChunk(v,index,bytes) {
 async function testDecode(m) {
   const v=m.video, config=decoderConfig(v);
   check((await VideoDecoder.isConfigSupported(config).catch(()=>null))?.supported,
-    'This device cannot decode the source H.264 profile.');
+    'This video needs software conversion.');
   let error,gotFrame=false;
   const dec=new VideoDecoder({output(frame) {
     try { checkFrame(frame,v); gotFrame=true; } catch(e) { error=e; } finally {frame.close();}
@@ -71,20 +84,12 @@ async function testDecode(m) {
     check(gotFrame,'No decodable first frame.');
   } finally { if(dec.state!=='closed') dec.close(); }
 }
-export async function probe(m) {
-  const p=parameters(m),v=m.video;
+export async function probe(m,bitrate) {
+  const p=parameters(m), target=budgetFor(p,{bitrate});
+  check(!target.error,'This video is too long to optimize on this device. Try a shorter clip.');
   check(typeof VideoDecoder==='function' && typeof VideoEncoder==='function' && typeof EncodedVideoChunk==='function',unsupported);
   await testDecode(m);
-  // Probe both sizes. A large input can be decodable even if only its
-  // 1080p output is encodable. The exact requested target is checked again.
-  const failures=[];
-  for(const limit of [false,true]) {
-    const plan=budgetFor(p,{limit});
-    if(plan.error) plan.bitrate=Math.max(100000,Math.min(12000000,Math.floor(p.videoBytes*6/p.seconds)));
-    try { await encoderConfig(v,plan); return {...p,preferLimit:limit}; }
-    catch(e) { failures.push(e.message); }
-  }
-  throw new Error(failures.at(-1));
+  await encoderConfig(m.video,target);
 }
 
 function pause() {return new Promise(resolve=>setTimeout(resolve,4));}
@@ -131,6 +136,7 @@ export async function encode(m,options,status,signal) {
   for(const tick of v.display) stamp.set(micros(tick,v.scale),tick);
   check(stamp.size===v.n,'Frame times are too close for WebCodecs.');
   const frames=[];
+  const keyInterval=options?.frequentKeys?500000:2000000;
   let desc,error,used=params.audioBytes+params.indexBytes, lastKey=-Infinity;
   const enc=new VideoEncoder({
     output(chunk,meta) {
@@ -157,7 +163,7 @@ export async function encode(m,options,status,signal) {
     enc.configure(config);
     await decodeFrames(m,frame=>{
       if(error) throw error;
-      const keyFrame=frame.timestamp-lastKey>=2000000;
+      const keyFrame=frame.timestamp-lastKey>=keyInterval;
       if(keyFrame) lastKey=frame.timestamp;
       // Native scaling keeps YUV input off an RGB canvas.
       enc.encode(frame,{keyFrame});

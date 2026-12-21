@@ -6,7 +6,7 @@ import {extname} from 'node:path';
 const root=new URL('../',import.meta.url);
 const types={
   '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
-  '.mjs':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp',
+  '.mjs':'text/javascript','.wasm':'application/wasm','.svg':'image/svg+xml','.webp':'image/webp',
   '.png':'image/png','.webmanifest':'application/manifest+json','.mp4':'video/mp4'
 };
 const server=createServer(async (request,response)=>{
@@ -14,7 +14,7 @@ const server=createServer(async (request,response)=>{
   const file=path==='/'?'/index.html':path;
   const type=types[extname(file)];
   if(!['GET','HEAD'].includes(request.method) || !type ||
-    !/^\/(?:index\.html|sw\.js|app\.webmanifest|(?:css|icons|js|method-api)\/[\w.-]+|sample\/test-60fps\.mp4)$/.test(file)) {
+    !/^\/(?:index\.html|sw\.js|app\.webmanifest|(?:css|icons|js|method-api)\/[\w.-]+|vendor\/ffmpeg-core\.(?:js|wasm)|sample\/test-60fps\.mp4)$/.test(file)) {
     response.writeHead(404).end();
     return;
   }
