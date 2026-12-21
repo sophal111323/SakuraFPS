@@ -86,22 +86,28 @@ function filters(video) {
   return filters.join(',');
 }
 
-export async function convertFormat(file,mode,status,signal,knownPlan) {
+export async function convertFormat(file,mode,status,signal,knownPlan,nativeOptimize) {
   status('Opening the local video converter…',0.01);
   const core=await engine(file);
   const {video,audio,info,count}=await analyze(core,file);
   const plan=knownPlan||info.optimize;
   const reduce=mode==='optimize'&&!plan.skip;
   const copyAudio=audio?.codec_name==='aac' && audio.profile==='LC' && audio.channels<=2;
-  let copy=!reduce && copyCodecs.has(video.codec_name);
-  let bitrate=reduce?plan.bitrate:Math.min(30e6,Math.max(250000,plan.sourceBitrate));
+  // For MOV, MKV, WebM or non-AAC audio, remux the video without encoding
+  // and let WebCodecs process it. Keep the temporary copy within budget.
+  const remuxFirst=reduce && !knownPlan && nativeOptimize && file.size<maxBytes*0.65 &&
+    typeof VideoEncoder==='function' && typeof VideoDecoder==='function' &&
+    ['h264','hevc','vp9','av1'].includes(video.codec_name) &&
+    !['smpte2084','arib-std-b67'].includes(video.color_transfer);
+  let copy=remuxFirst||(!reduce && copyCodecs.has(video.codec_name));
+  let bitrate=reduce?Math.min(9400000,plan.bitrate):Math.min(30e6,Math.max(250000,plan.sourceBitrate));
   check(video.width*video.height<=4096*2304 && info.fps<=240,memory);
   let last=0;
   core.setProgress(({time})=>{
     const ratio=Math.max(0,Math.min(1,time/1e6/info.duration));
     if(ratio-last>=0.005) {
       last=ratio;
-      status(copy?'Converting to MP4…':'Encoding H.264 on this device…',0.04+ratio*0.75);
+      status(copy?'Converting to MP4…':'Encoding H.264 on this device…',0.04+ratio*(copy&&remuxFirst?0.06:0.75));
     }
   });
   for(let attempt=0;attempt<3;attempt++) {
@@ -116,9 +122,9 @@ export async function convertFormat(file,mode,status,signal,knownPlan) {
       args.push('-c:v','copy');
       if(video.codec_name==='hevc') args.push('-tag:v','hvc1');
     } else {
-      args.push('-vf',filters(video),'-c:v','libx264','-threads','1','-preset','veryfast',
+      args.push('-vf',filters(video),'-c:v','libx264','-threads','1','-preset',reduce?'ultrafast':'veryfast',
         '-b:v',String(Math.floor(bitrate)),'-maxrate',String(Math.floor(bitrate)),
-        '-bufsize',String(Math.floor(bitrate*1.5)),'-fps_mode','passthrough');
+        '-bufsize',String(Math.floor(bitrate*1.5)),'-enc_time_base','-1','-fps_mode','passthrough');
     }
     if(copyAudio) args.push('-c:a','copy');
     else args.push('-c:a','aac','-profile:a','aac_low','-ac','2','-ar','48000','-b:a','192k');
@@ -142,6 +148,13 @@ export async function convertFormat(file,mode,status,signal,knownPlan) {
       'The decoder changed the expected frame geometry.');
     if(count) check(v.n===count,'The decoder returned an incomplete frame sequence.');
     check(Math.abs(v.ticks/v.scale-info.duration)<Math.max(0.5,2/info.fps,info.duration*0.02),failed);
+    if(copy && remuxFirst) {
+      const fast=await nativeOptimize(m,(text,p)=>status(text,0.1+p*0.85),signal);
+      if(fast) return {input:fast,before:info,encoded:fast!==m};
+      copy=false;
+      last=0;
+      continue;
+    }
     const measured=optimizationFor(v).sourceBitrate;
     if(reduce && (measured>10e6 || measured>=plan.sourceBitrate)) {
       bitrate=Math.floor(bitrate*plan.bitrate*0.90/measured);

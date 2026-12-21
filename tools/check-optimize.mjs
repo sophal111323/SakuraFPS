@@ -2,6 +2,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {budgetFor,optimizationFor} from '../js/budget.js';
 import {inspectFile,prepareFile} from '../js/processor.js';
+import {levelRate} from '../js/compress.js';
+
+// A short gap in an otherwise 60 FPS recording must not force a software
+// transcode. A real sustained burst still needs the higher encoder level.
+const display=Array.from({length:120},(_,i)=>i*1000);
+display[1]=150;
+const variable={display,n:display.length,scale:60000,fps:60,peak:400,variable:true};
+assert.equal(levelRate(variable),60);
+assert.equal(levelRate({...variable,display:display.map(t=>Math.round(t/2))}),120);
+assert.equal(levelRate({variable:false,peak:30}),30);
+console.log('PASS variable frame rate encoder levels');
 
 for(const [w,h,fps,mbps] of [
   [1280,720,30,7],[1280,720,59.94,8],[1920,1080,29.97,8],[1920,1080,60,10],

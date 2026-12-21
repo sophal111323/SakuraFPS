@@ -299,7 +299,7 @@ $('prepare').onclick=()=>{
   if(!source) return $('file').click();
   if(!info) return;
   $('original').pause();$('output').pause();
-  run({kind:'prepare',file:source,mode:method()});
+  run({kind:'prepare',file:source,mode:method(),options:{software:!!info.optimize?.software}});
 };
 $('cancel').onclick=cancel;
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guide').open)cancel();});

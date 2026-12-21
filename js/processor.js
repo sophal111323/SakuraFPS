@@ -69,12 +69,27 @@ async function optimize(m,status,signal) {
   signal?.throwIfAborted();
   // WebCodecs treats bitrate as a target. Measure the encoded video alone
   // and retry from the source, never from an already lossy intermediate.
-  const ranges=[0.02,0.51,0.65,0.72];
-  let bitrate=plan.bitrate, frequentKeys=false;
+  const ranges=[0.02,0.61,0.68,0.72];
+  // Leave a little room for variable-rate encoders at the upper limit.
+  // A simple scene below 7 Mbps does not benefit from a second encode.
+  // Short 720p clips can finish before the encoder reaches its target.
+  // Give them a shorter GOP and room to reach 7 Mbps on the first pass.
+  const shortClip=plan.bitrate===7e6 && m.video.ticks/m.video.scale<=6;
+  let bitrate=shortClip?Math.min(8.8e6,Math.floor(plan.sourceBitrate*0.98)):Math.min(plan.bitrate,9.4e6);
   for(let attempt=0;attempt<ranges.length-1;attempt++) {
     const report=stage(status,ranges[attempt],ranges[attempt+1]);
     if(attempt) report('Adjusting the video bitrate…');
-    const {file,target}=await encode(m,{bitrate,frequentKeys},report,signal);
+    let encoded;
+    try {
+      encoded=await encode(m,{bitrate,frequentKeys:shortClip && !attempt},report,signal);
+    } catch(error) {
+      signal?.throwIfAborted();
+      // Support checks can succeed even when the device cannot actually
+      // encode the frames (e.g. Main 10 or a busy hardware codec).
+      if(!canConvert) throw error;
+      return null;
+    }
+    const {file,target}=encoded;
     signal?.throwIfAborted();
     const compressed=await verify(m,file,'compress',report,target);
     signal?.throwIfAborted();
@@ -82,19 +97,7 @@ async function optimize(m,status,signal) {
     if(measured>10e6 || measured>=plan.sourceBitrate) {
       const aim=Math.min(Math.max(7.5e6,plan.bitrate*0.93),plan.sourceBitrate*0.96);
       bitrate=Math.max(50000,Math.floor(bitrate*aim/measured));
-      frequentKeys=false;
       continue;
-    }
-    // Low-motion scenes can use fewer bits. Aim higher once if there is
-    // headroom, without padding the file or exceeding the device budget.
-    if(!attempt && measured<7e6) {
-      const higher=Math.floor(Math.min(10e6,plan.sourceBitrate*0.99,target.maxBitrate,bitrate*8e6/measured));
-      if(higher>bitrate) {
-        // Spend spare bandwidth on more frequent random-access frames.
-        frequentKeys=true;
-        bitrate=higher;
-        continue;
-      }
     }
     await verifyDecode(compressed,stage(status,0.72,0.86),signal);
     signal?.throwIfAborted();
@@ -109,18 +112,15 @@ export async function prepareFile(file,mode,options={},status=()=>{},signal) {
   const m=mode==='obx'||mode==='optimize'?await readSource(file):await openInput(file);
   signal?.throwIfAborted();
   if(mode==='optimize'||!m) {
-    let software=!m;
-    if(m) {
-      requireOBX(m);
-      const plan=optimizationFor(m.video);
-      if(!plan.skip && canConvert) {
-        try { await (await import('./compress.js')).probe(m,plan.bitrate); }
-        catch { software=true; }
-      }
+    let input;
+    if(m && !options?.software) input=await optimize(m,status,signal);
+    let converted;
+    if(!input) {
+      if(m) requireOBX(m);
+      const {convertFormat}=await import('./formats.js');
+      converted=await convertFormat(file,mode,status,signal,m?optimizationFor(m.video):null,optimize);
+      input=converted.input;
     }
-    const converted=software?await (await import('./formats.js')).convertFormat(
-      file,mode,status,signal,m?optimizationFor(m.video):null):null;
-    const input=converted?.input||await optimize(m,status,signal);
     const split=input===m?0.05:0.86;
     const output=await obx(input,text=>status(text,split),signal);
     const after=await verify(input,output,'obx',stage(status,split,1));
