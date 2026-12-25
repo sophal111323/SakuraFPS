@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>Offline uploader</title>
+<main><span data-e2e="account-name">Author A</span>
+<div id="draft"></div><form><div class="upload-container"><label>Native video <input type="file" accept="video/*" id="native"></label>
+<div id="result"></div></div>
+<textarea>My caption</textarea><input type="checkbox" checked><button>Post</button></form></main>
+<script>
+const q=new URLSearchParams(location.search), field=document.querySelector('#native'), action=q.get('ui');
+if(action==='zone'){
+  const parent=document.querySelector('.upload-container');
+  const style=document.createElement('style');
+  style.textContent='body{margin:0;background:#fafafa;color:#161823;font:14px system-ui}main{margin:95px auto;max-width:1100px;background:white;padding:22px;border-radius:12px}form{margin-top:26px}.upload-container{height:380px;border:1px dashed #777;background:#f4f4f4;display:grid;place-content:center;justify-items:center;gap:15px}.upload-container button{width:270px;height:40px;border:none;border-radius:8px;color:white;background:#fe2c55}textarea{display:block;margin:30px 0;}label{display:none}';
+  document.head.append(style);
+  field.hidden=true;
+  parent.insertAdjacentHTML('afterbegin','<b>Select videos to upload</b><span>Or drag and drop here.</span><button id="native-button" type="button">Select videos</button>');
+  document.querySelector('#native-button').onclick=()=>field.click();
+  document.addEventListener('drop',e=>{e.preventDefault();window.rawDrop=true},true);
+}
+window.seen={files:[],changes:0,submit:0,click:0};
+if(action==='late'){const zone=field.parentNode;field.remove();window.mount=()=>zone.append(field)}
+if(action==='draft') document.querySelector('#draft').innerHTML='<div data-e2e="upload-draft">Unsaved edit <button>Discard</button><button>Continue</button></div>';
+if(action==='ambiguous') field.after(field.cloneNode());
+if(action==='busy') field.disabled=true;
+document.addEventListener('submit',e=>{e.preventDefault();seen.submit++});
+document.addEventListener('click',()=>seen.click++);
+document.addEventListener('change',async e=>{
+  seen.changes++;
+  const panel=document.querySelector('#sakurafps-v3');
+  window.collapsedAtHandoff=!!panel&&!panel.getClientRects().length;
+  const f=e.target.files?.[0];
+  if(!f)return;
+  const result=document.querySelector('#result');
+  if(action==='reject'){field.value='';result.innerHTML='<p role="alert">Rejected</p>'}
+  else if(action!=='silent'){
+    const preview=document.createElement('div');
+    preview.textContent=f.name;
+    const bar=document.createElement('progress');bar.value=0.3;
+    preview.append(bar);
+    if(action==='transition') field.form.replaceWith(preview);
+    else result.append(preview);
+  }
+  const bytes=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+  seen.files.push([f.name,Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')]);
+});
+</script>

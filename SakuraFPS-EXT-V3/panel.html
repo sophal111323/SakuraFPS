@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="km"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SakuraFPS</title><link rel="stylesheet" href="ui.css"></head>
+<body class="studio"><main>
+<header>
+  <img width="30" height="30" src="icons/48.png" alt=""><b>Sakura<span>FPS</span></b><small>3.1.3</small>
+  <select id="mode" aria-label="Processing method"><option value="obx" selected>SakuraFPS</option><option value="optimize">SakuraFPS + Optimize</option></select>
+  <button id="lang">English</button>
+</header>
+<input hidden type="file" id="file" accept="video/*">
+<section id="drop">
+  <svg class="cloud" width="62" height="54" viewBox="0 0 64 56" aria-hidden="true">
+    <path fill="#e6dbff" d="M17 46C-1 46-3 20 14 18C18-2 47-4 51 19C68 22 66 46 50 46Z"/>
+    <path d="M32 50V20m-10 10 10-10 10 10" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+  <div id="intro"><h1 data-en="Select videos to upload">ជ្រើសវីដេអូដើម្បីបង្ហោះ</h1>
+    <span data-en="Drop one video here · Up to 128 MiB">អូសវីដេអូមួយទម្លាក់ទីនេះ · រហូតដល់ 128 MiB</span></div>
+  <button disabled id="pick" aria-describedby="consent audio">Select videos</button>
+  <!-- Decorative layer in the private panel only. Native progress remains accessible. -->
+  <div id="sf-scene" hidden aria-hidden="true">
+    <svg class="sf-defs" width="0" height="0" focusable="false">
+      <defs>
+        <linearGradient id="sf-blossom" x1="0" y1="0" x2=".9" y2="1">
+          <stop stop-color="#fffaff"/><stop offset=".42" stop-color="#ffcae7"/>
+          <stop offset=".82" stop-color="#ea9be2"/><stop offset="1" stop-color="#bb88eb"/>
+        </linearGradient>
+        <linearGradient id="sf-fold" x1="0" y1="0" x2="1" y2=".25">
+          <stop stop-color="#cf7cd1"/><stop offset=".55" stop-color="#ffe2f2"/><stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+        <symbol id="sf-petal" viewBox="0 0 36 40">
+          <path d="M17 38C9 34-3 20 4 8Q9-1 17 8Q23-2 31 8C39 20 25 34 17 38Z" fill="url(#sf-blossom)"/>
+          <path d="M17 38Q22 18 17 8Q24 0 30 8C36 19 26 32 17 38Z" fill="url(#sf-fold)" opacity=".62"/>
+          <path d="M5 11Q10 2 17 9Q23 1 29 7" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="sf-atmosphere">
+      <span class="sf-sparks"></span><span class="sf-sparks"></span>
+      <span class="sf-drift"><svg viewBox="0 0 36 40"><use href="#sf-petal"/></svg></span>
+      <span class="sf-drift"><svg viewBox="0 0 36 40"><use href="#sf-petal"/></svg></span>
+      <span class="sf-drift"><svg viewBox="0 0 36 40"><use href="#sf-petal"/></svg></span>
+      <span class="sf-drift"><svg viewBox="0 0 36 40"><use href="#sf-petal"/></svg></span>
+      <span class="sf-drift"><svg viewBox="0 0 36 40"><use href="#sf-petal"/></svg></span>
+      <span class="sf-drift"><svg viewBox="0 0 36 40"><use href="#sf-petal"/></svg></span>
+    </div>
+    <div class="sf-orb">
+      <div class="sf-mist"></div>
+      <div class="sf-disc">
+        <div class="sf-brand"><img src="icons/SakuraFPS.svg" alt="" draggable="false"></div>
+        <svg class="sf-tick" viewBox="0 0 56 56" fill="none">
+          <path d="M11 28L23 40L46 16" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+        </svg>
+      </div>
+      <svg class="sf-ring" viewBox="0 0 160 160" fill="none" stroke-width="5">
+        <defs>
+          <linearGradient id="sf-iris" x1=".1" y1="0" x2=".9" y2=".85">
+            <stop stop-color="#dda8ff"/><stop offset=".42" stop-color="#a477ff"/><stop offset="1" stop-color="#5727ec"/>
+          </linearGradient>
+          <linearGradient id="sf-flow" x1="0" y1="0" x2="1" y2=".65">
+            <stop stop-color="#7238f5"/><stop offset=".5" stop-color="#985afa"/><stop offset="1" stop-color="#ce9eff"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="80" r="74" stroke="#e3dafb"/>
+        <g id="sf-arc" stroke-dasharray="100" stroke-linecap="round">
+          <circle cx="80" cy="80" r="74" pathLength="100" stroke="url(#sf-iris)"/>
+          <circle class="sf-flow" cx="80" cy="80" r="74" pathLength="100" stroke="url(#sf-flow)"/>
+        </g>
+      </svg>
+      <div class="sf-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="sf-percent" hidden><span id="sf-number"></span><span>%</span></div>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <button type="button" hidden id="reconnect" data-en="Pair SakuraFPS">ភ្ជាប់ SakuraFPS</button>
+  <progress max="1" hidden aria-label="Progress"></progress>
+  <div class="row"><button hidden id="cancel" data-en="Cancel">បោះបង់</button><button hidden id="reset" data-en="New selection">ជ្រើសឯកសារថ្មី</button><a hidden id="save" data-en="Download verified MP4">ទាញយក MP4 ដែលផ្ទៀងផ្ទាត់រួច</a></div>
+</section>
+<details id="credit" hidden>
+  <summary><span data-en="Caption Credit">បន្ថែមឈ្មោះ SakuraFPS ក្នុង Caption</span> <b id="creditFlag"></b></summary>
+  <div class="creditBody">
+    <div id="creditPreview" dir="auto"></div>
+    <div id="creditPrefs">
+      <label><input type="checkbox" id="creditMention"><span data-en="Mention @sakura.fps">Tag គណនី @sakura.fps</span></label>
+      <small data-en="The account may receive a notification.">គណនីនេះអាចទទួលបានការជូនដំណឹង។</small>
+    </div>
+    <label><input type="checkbox" id="creditOn"><span data-en="Add credit automatically after upload">បន្ថែម Credit ស្វ័យប្រវត្តិក្រោយបង្ហោះ</span></label>
+    <label id="creditOnce" hidden><input type="checkbox" id="skipOnce"><span data-en="Skip for this video">រំលងសម្រាប់វីដេអូនេះ</span></label>
+    <div id="creditNote" role="status"></div>
+    <div class="row">
+      <button type="button" class="primary" hidden id="creditApply"></button>
+      <button type="button" hidden id="creditUndo" data-en="Undo">មិនធ្វើវិញ</button>
+      <button type="button" hidden id="creditSkip" data-en="Skip this video">រំលងវីដេអូនេះ</button>
+      <button type="button" id="creditCopy" data-en="Copy Credit">ចម្លង Credit</button>
+    </div>
+    <div id="creditCopied" role="status"></div>
+  </div>
+</details>
+  <div hidden id="consent">ការជ្រើសផ្ញើវីដេអូដើមទៅ SakuraFPS។ MP4 ដែលកែរួចអាចបង្ហោះទៅ TikTok ភ្លាមៗ។ អ្នកចុច Post ផ្ទាល់។<br>
+  <span lang="en">Selection sends the original to SakuraFPS. The processed MP4 may upload to TikTok immediately. You click Post.</span></div>
+  <div hidden id="audio" data-en="Both methods change the last 4 AAC packets of the first audio track. Playback may fail near the end. Keep the original and listen before posting.">វិធីទាំងពីរកែកញ្ចប់ AAC ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ។ សំឡេងចុងក្រោយអាចមានបញ្ហា។ រក្សាដើម ហើយស្ដាប់មុនបង្ហោះ។</div>
+</main><script type="module" src="panel.js"></script></body></html>

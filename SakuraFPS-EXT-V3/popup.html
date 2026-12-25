@@ -1,0 +1,31 @@
+<!doctype html><html lang="km"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SakuraFPS</title><link rel="stylesheet" href="ui.css">
+<body><main><header><img width="32" height="32" src="icons/48.png" alt=""><b>Sakura<span>FPS</span></b><small>3.1.3</small><button id="lang">English</button></header><div class="note">វីដេអូដើមនឹងត្រូវផ្ញើទៅ SakuraFPS ដើម្បីកែច្នៃ។ ការភ្ជាប់ MP4 ដែលកែរួចអាចចាប់ផ្ដើមបង្ហោះទៅ TikTok ភ្លាមៗ។ អ្នកចុច Post ដោយខ្លួនឯង។<br><span lang="en">Selecting sends your original to SakuraFPS for processing. Attaching the processed MP4 may start uploading to TikTok immediately. Only you click Post.</span><br><strong id="origin"></strong></div>
+<label for="code" data-en="One-time pairing code">កូដភ្ជាប់ប្រើបានម្ដង</label>
+<div class="row"><input type="password" id="code" autocomplete="off" maxlength="100"><button id="pair" data-en="Pair">ភ្ជាប់</button></div>
+<label hidden><input id="cloud" type="checkbox" checked><span data-en="I consent to cloud processing">យល់ព្រមផ្ញើវីដេអូទៅ SakuraFPS</span></label>
+<label hidden><input id="auto" type="checkbox" checked><span data-en="Automatically attach to TikTok">ភ្ជាប់ទៅ TikTok ដោយស្វ័យប្រវត្តិ</span></label>
+<button id="enable" type="button" role="switch" aria-checked="false" aria-labelledby="switch-title" aria-describedby="activation" disabled>
+  <span class="gem" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M6 4h12l4 6-10 11L2 10Z M2 10h20 M9 4l-2 6 5 11 5-11-2-6"/>
+    </svg>
+  </span>
+  <span class="switch-copy">
+    <span id="switch-title" data-en="Upload Assistant">ជំនួយការបង្ហោះ</span>
+    <span id="activation" aria-live="polite"></span>
+  </span>
+  <span class="switch-track" aria-hidden="true"></span>
+</button>
+<button hidden id="current" data-en="Activate on this upload tab only">ប្រើលើផ្ទាំងបង្ហោះនេះតែប៉ុណ្ណោះ</button>
+<details id="credit">
+  <summary><span data-en="Caption Credit">បន្ថែមឈ្មោះ SakuraFPS ក្នុង Caption</span> <b id="creditFlag"></b></summary>
+  <div class="creditBody">
+    <div id="creditPreview"></div>
+    <label><input type="checkbox" id="captionMention"><span data-en="Mention @sakura.fps">Tag @sakura.fps</span></label>
+    <small data-en="The account may receive a notification.">គណនីនេះអាចទទួលបានការជូនដំណឹង។</small>
+    <label><input type="checkbox" id="captionCredit"><span data-en="Add credit automatically after upload">បន្ថែម Credit ស្វ័យប្រវត្តិក្រោយបង្ហោះ</span></label>
+  </div>
+</details>
+<p role="status" id="status"></p>
+<button id="open" data-en="Open TikTok Studio ↗">បើក TikTok Studio ↗</button>
+</main><script src="popup.js" type="module"></script></body></html>

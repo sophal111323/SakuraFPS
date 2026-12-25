@@ -1,0 +1,19 @@
+{
+  "name": "sakurafps-api",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "build": "node build.mjs",
+    "pair": "node --env-file-if-exists=.env pair.mjs",
+    "test": "node test/package.mjs && node test/auto-open.mjs && node test/browser.mjs --fake && node test/browser.mjs --fake --caption && node test/api.mjs && node test/browser.mjs && node test/website.mjs",
+    "fake": "node test/browser.mjs --fake"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

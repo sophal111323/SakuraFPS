@@ -1,0 +1,273 @@
+/* Google Fonts Kantumruy Pro Khmer (300, 400, 500, 600) with offline fallback. */
+@font-face{
+  font-family:"Kantumruy Pro";
+  font-style:normal;
+  font-weight:300 600;
+  font-display:swap;
+  src:url("https://fonts.gstatic.com/s/kantumruypro/v12/1q2AY5aECkp34vEBSPFOmJxwlEjBe72g.woff2") format("woff2"),
+      url("fonts/kantumruy-pro-khmer.woff2") format("woff2");
+  unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC;
+}
+*{box-sizing:border-box}body{margin:0;color:#28194d;font:14px/1.6 "Kantumruy Pro",system-ui,"Khmer OS Battambang",sans-serif}body:has(#pair){width:355px}main{padding:15px;background:linear-gradient(125deg,white,#f8f5ff);border:1px solid #ddcfff;border-radius:18px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header b{font-size:19px}b span,strong,a{color:#6536ca}header button{margin-left:auto}button,a,select,#code{font:inherit;border:1px solid #d4bcff;border-radius:10px;background:white;padding:7px 12px;color:#5522ae;cursor:pointer;font-weight:600}#code{width:195px;min-width:0;color:#28194d}button:hover,a:hover,button#pick.drag{background:#eee6ff}button:disabled{opacity:.55;cursor:default}button.primary,button.primary:hover{background:#6631c8;color:white}#pick,#open,#enable,#current{width:100%;margin:5px 0}#pick{border:2px dashed #a87bff;background:#f3ecff;min-height:62px}label{display:flex;align-items:center;gap:7px;margin:10px 0}input[type=checkbox]{accent-color:#6834d3;width:18px;height:18px}aside,.note{font-size:13px;margin:10px 0;overflow-wrap:anywhere}aside{background:#fff6e4;border-left:3px solid #ebac36;padding:8px;color:#774000}progress{accent-color:#7848df;width:100%;height:13px}#status{font-weight:600;margin:8px 0;overflow-wrap:anywhere}body:is([data-state=failed],[data-state=blocked],[data-state=rejected]) #status{color:#a33b23}body[data-state=accepted] #status{color:#0b7041}a{text-decoration:none}:focus-visible{outline:3px solid #6834d3;outline-offset:2px}[hidden]{display:none!important}
+/* Popup only. Keep the label fixed while the track reflects the saved state. */
+#enable{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;text-align:left;
+  border:1px solid #3c3c43;border-radius:16px;background:#131315;color:#fafafa;
+}
+#enable:hover{background:#1a191e;border-color:#5a5368}
+#enable .gem{
+  display:grid;place-items:center;flex:0 0 32px;height:32px;color:#c4afff;
+  border:1px solid #55476b;border-radius:9px;background:linear-gradient(145deg,#342b44,#1c1a24);
+  box-shadow:inset 0 1px 4px #cfb7ff18;
+}
+#enable .switch-copy{flex:1;min-width:0;line-height:1.5}
+#switch-title{display:block;font-size:13px;font-weight:700}
+#activation{display:block;font-size:11px;font-weight:450;color:#b2b1c1;overflow-wrap:anywhere}
+#enable .switch-track{
+  flex:0 0 38px;height:22px;padding:3px;border-radius:999px;background:#62616b;
+  transition:background-color .18s ease;
+}
+#enable .switch-track::before{
+  content:"";display:block;width:16px;height:16px;border-radius:50%;background:white;
+  box-shadow:0 1px 3px #0003;transition:transform .2s cubic-bezier(.2,.8,.3,1);
+}
+#enable[aria-checked=true] .switch-track{background:#22c55e}
+#enable[aria-checked=true] .switch-track::before{transform:translateX(16px)}
+@media(prefers-reduced-motion:reduce){
+  #enable .switch-track,#enable .switch-track::before{transition:none}
+}
+@media(forced-colors:active){
+  #enable .switch-track{outline:1px solid ButtonText}
+  #enable .switch-track::before{background:ButtonText}
+}
+#activation:lang(km){font-weight:400}
+#switch-title:lang(km),.studio h1:lang(km){font-weight:600}
+#intro span:lang(km){font-weight:300}
+.studio[data-motion] #status:lang(km){font-weight:500}
+/* The studio surface fits the existing empty video drop target. */
+.studio{--ink:#1e1b4b;--purple:#7c3aed;color:var(--ink);background:white}
+.studio main{display:flex;flex-direction:column;gap:6px;padding:12px 19px;background:radial-gradient(ellipse at 50% 0,#ede6ff,transparent 65%),#fbfaff;border:1.5px dashed #a78bfa;border-radius:12px;text-align:center}
+.studio[data-layout="zone"] main{min-height:100vh}
+.studio header{gap:7px}
+.studio header b{font-size:18px;letter-spacing:-.5px}
+.studio header small{color:#6b6a85;font-size:11px}
+.studio select{margin-left:auto;color:var(--ink);max-width:100%}
+.studio header button,.studio select{padding:5px 9px;font-size:13px;margin-block:0}
+.studio #lang{margin-left:2px}
+.studio h1{font-size:18px;line-height:1.5;margin:0 0 2px;letter-spacing:.05px}
+#intro span{font-size:13px;color:#57617c}
+#drop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:3px;min-height:110px}
+.studio #pick{border:0;background:linear-gradient(110deg,#6530d1,#7c3aed 60%,#8951ee);box-shadow:0 6px 16px #7331d828;padding:9px 24px;width:min(100%,270px);margin:7px 0;color:#fff;font-size:15px;min-height:40px;border-radius:10px}
+.studio #pick:hover{filter:brightness(1.08)}
+.studio #pick:disabled{box-shadow:none}
+.studio #status{margin:0;max-width:720px}
+.studio[data-state=idle]:not([data-note]) #status,.studio:not([data-state=idle]) #intro,.studio:not([data-state=idle]) .cloud,.studio[data-note] .cloud{display:none}
+.studio progress{max-width:490px;height:14px}
+.studio.drag main{border-color:#7c3aed;background:#ede6ff;box-shadow:inset 0 0 0 3px #bda2ff}
+/* After handoff only the badge remains. Explicit recovery uses a floating action row. */
+.studio[data-review]:not([data-options]) main{display:none}
+.studio[data-review] main{min-height:0;padding:7px;background:#faf8ff;border:1px solid #dedff0}
+.studio[data-review] :is(header,.cloud,#intro,#status,progress){display:none}
+.studio[data-review] #drop{min-height:0;padding:0}
+.studio[data-review] .row{justify-content:center;gap:6px}
+@media(max-width:560px){.studio main{padding:10px}.studio header small,.studio header b{display:none}.studio header select{margin-left:0}.studio #lang{margin-left:auto}.studio .cloud{height:35px}}
+@media(max-height:340px){.studio[data-layout=zone] .cloud{display:none}}
+
+/* Processing only. The picker, confirmation and error layouts stay intact. */
+.studio[data-motion] main{
+  position:relative;isolation:isolate;overflow:hidden;border:1px solid #dcd3fc;
+  background:#f9f8ff;gap:0;
+}
+.studio[data-motion] main::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 42% 98% at 50% 42%,#fff 10%,#fcfaffaa 54%,transparent 100%),
+    radial-gradient(ellipse 48% 120% at 14% -28%,#e0dbff 0%,transparent 86%),
+    radial-gradient(ellipse 53% 130% at 89% 122%,#ecdfff,transparent 84%),
+    linear-gradient(125deg,#fcfaff,#eeeaff 57%,#fffbff);
+  animation:sf-reveal .46s ease-out both;
+}
+.studio[data-motion] header{position:relative;z-index:1}
+.studio[data-motion] #drop{gap:6px;isolation:isolate;padding:4px 0 9px}
+.studio[data-motion] #drop>.row{justify-content:center}
+.studio[data-motion] #cancel{
+  font-size:13px;line-height:1.55;padding:5px 20px;border-radius:99px;
+  border-color:#dcd4f5;color:#594792;background:#ffffffbc;
+  box-shadow:inset 0 1px 0 white,0 3px 9px #42278609;margin-top:6px;
+}
+.studio[data-motion] #cancel:hover{background:#fff;border-color:#aa90ef}
+.studio[data-motion] progress{
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
+}
+.studio[data-motion] #status{
+  font-weight:550;color:#5a5280;
+  transition:translate .24s ease-out;
+  animation:sf-rise .48s cubic-bezier(.2,.8,.25,1) both;
+}
+.studio[data-motion=busy] #status::after{
+  content:"...";display:inline-block;width:1.1em;text-align:left;letter-spacing:.08em;
+  margin-right:-1.1em;animation:sf-dots 1.35s steps(4,end) infinite;
+}
+.studio #sf-scene{
+  --diameter:min(154px,42vw);font-size:36px;display:flex;flex-direction:column;align-items:center;
+  gap:12px;pointer-events:none;user-select:none;
+}
+.studio[data-layout=zone] #sf-scene{--diameter:min(164px,42vw,41vh)}
+.studio .sf-defs{position:absolute}
+.studio .sf-orb{
+  width:var(--diameter);aspect-ratio:1;position:relative;isolation:isolate;
+  animation:sf-entrance .7s cubic-bezier(.22,.72,.22,1) both;
+}
+.studio .sf-mist{
+  position:absolute;inset:-44%;border-radius:50%;
+  background:radial-gradient(circle,#a577ff73,#ab85ff52 34%,#cab3ff30 57%,transparent 71%);
+  animation:sf-breathe 4.6s ease-in-out infinite;
+}
+.studio .sf-disc{
+  position:absolute;inset:10%;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#fff 3%,#ffffffab 38%,#e8e1ffb0);
+  border:1px solid #fff;
+  box-shadow:inset 0 2px 6px white,inset -4px -8px 16px #a079ff21,0 7px 18px #7038d529,0 0 0 5px #ffffff46;
+}
+.studio .sf-disc::before{
+  content:"";position:absolute;inset:6%;border-radius:50%;
+  background:linear-gradient(145deg,#fff7,#ebe4ff22);border:1px solid #fff9;
+}
+.studio .sf-brand{
+  position:relative;width:85%;aspect-ratio:1;overflow:hidden;border-radius:50%;
+  animation:sf-float 4.2s ease-in-out infinite;
+}
+.studio .sf-brand img{width:100%;height:100%;display:block;border-radius:50%}
+.studio .sf-brand::after{
+  content:"";position:absolute;inset:-30% -15%;opacity:0;
+  background:linear-gradient(90deg,transparent 32%,#fff4 44%,#ffffffad 50%,#fff1 59%,transparent 67%);
+  animation:sf-sheen 4.8s .35s ease-in-out infinite;
+}
+.studio .sf-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.studio #sf-scene[data-smooth] #sf-arc{transition:stroke-dashoffset .38s cubic-bezier(.18,.72,.3,1)}
+.studio .sf-flow{animation:sf-gradient 3.8s ease-in-out infinite}
+.studio #sf-scene:not([data-measured]) #sf-arc{stroke-dasharray:23 77}
+.studio[data-motion=busy] #sf-scene:not([data-measured]) .sf-ring{animation:sf-orbit 1.45s linear infinite}
+/* Reserve the number line so polling and stage changes never move Cancel. */
+.studio #sf-scene:not([data-measured])::after{content:"";height:1.08em}
+.studio[data-motion] #sf-scene:not([data-measured]) + #status{translate:0 -24px}
+.studio #sf-scene[data-measured] #sf-arc[stroke-dashoffset="100"]{opacity:0}
+.studio #sf-percent{
+  animation:sf-reveal .2s ease-out both;
+  font:680 1em/1.08 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  color:#2d2056;letter-spacing:-.045em;display:flex;align-items:baseline;
+}
+.studio #sf-percent span+span{font-size:.61em;letter-spacing:0;color:#7852cd;margin-left:3px}
+.studio .sf-atmosphere{
+  position:absolute;width:min(100%,1100px);height:100%;left:50%;top:0;
+  transform:translateX(-50%);perspective:680px;z-index:-1;overflow:hidden;
+  animation:sf-reveal .68s ease-out both;
+}
+.studio .sf-drift{
+  display:block;position:absolute;left:var(--x);top:var(--y);width:var(--w);
+  animation:sf-drift var(--time) var(--delay) ease-in-out infinite alternate;
+  transform-style:preserve-3d;
+}
+.studio .sf-drift svg{
+  display:block;width:100%;animation:sf-turn calc(var(--time) * .82) var(--delay) ease-in-out infinite alternate;
+}
+.studio .sf-drift:nth-of-type(3){--x:13%;--y:27%;--w:26px;--time:8.4s;--delay:-2s;--tilt:28deg}
+.studio .sf-drift:nth-of-type(4){--x:30%;--y:60%;--w:18px;--time:6.6s;--delay:-5s;--tilt:122deg}
+.studio .sf-drift:nth-of-type(5){--x:24%;--y:80%;--w:13px;--time:9.3s;--delay:-1s;--tilt:-35deg}
+.studio .sf-drift:nth-of-type(6){--x:68%;--y:22%;--w:18px;--time:7.9s;--delay:-4s;--tilt:76deg}
+.studio .sf-drift:nth-of-type(7){--x:82%;--y:56%;--w:29px;--time:9.8s;--delay:-7s;--tilt:-62deg}
+.studio .sf-drift:nth-of-type(8){--x:71%;--y:79%;--w:15px;--time:6.8s;--delay:-8s;--tilt:-10deg}
+.studio .sf-sparks{
+  position:absolute;top:45%;left:50%;width:4px;height:4px;border-radius:50%;color:#b599fa;
+  box-shadow:-140px -52px 2px,-236px 31px 1px #fff,140px 35px 2px,258px -59px 2px #bb99ff,
+             -330px -85px 0 #fff,368px 86px 1px white,-103px 81px 1px white,92px -78px 1px white;
+  animation:sf-lights 4.7s ease-in-out infinite alternate;
+}
+.studio .sf-sparks+.sf-sparks{top:56%;left:46%;color:#d5aef5;animation-delay:-3.2s;animation-direction:alternate-reverse}
+.studio .sf-tick{position:absolute;width:61%;opacity:0}
+.studio .sf-burst{position:absolute;inset:0}
+.studio .sf-burst i{position:absolute;inset:0;transform:rotate(var(--angle,0deg))}
+.studio .sf-burst i:nth-child(2){--angle:45deg}
+.studio .sf-burst i:nth-child(3){--angle:90deg}
+.studio .sf-burst i:nth-child(4){--angle:135deg}
+.studio .sf-burst i:nth-child(5){--angle:180deg}
+.studio .sf-burst i:nth-child(6){--angle:225deg}
+.studio .sf-burst i:nth-child(7){--angle:270deg}
+.studio .sf-burst i:nth-child(8){--angle:315deg}
+.studio[data-motion=done] .sf-burst i::before{
+  content:"";position:absolute;left:48%;top:0;width:5px;height:5px;border-radius:50%;
+  background:#aa82ff;box-shadow:0 0 8px #b389ff;animation:sf-burst .31s ease-out both;
+}
+.studio[data-motion=done] .sf-burst i:nth-child(2n)::before{background:#ef99d7;animation-delay:35ms}
+.studio[data-motion=done] .sf-ring{animation:sf-seal .2s ease-out both}
+.studio[data-motion=done] .sf-disc{background:linear-gradient(140deg,#b793ff,#7137e8 75%);animation:sf-pop .29s ease-out both}
+.studio[data-motion=done] .sf-brand{opacity:0;animation:sf-dismiss .12s ease-out both}
+@keyframes sf-dismiss{from{transform:scale(1);opacity:1}to{transform:scale(.65);opacity:0}}
+.studio[data-motion=done] .sf-tick{opacity:1}
+.studio[data-motion=done] .sf-tick path{stroke-dasharray:1;animation:sf-draw .16s .035s ease-out both}
+@keyframes sf-reveal{from{opacity:0}to{opacity:1}}
+@keyframes sf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sf-entrance{
+  0%{opacity:0;transform:translateY(12px) scale(.72)}
+  58%{opacity:1;transform:translateY(-2px) scale(1.045)}
+  82%{transform:translateY(0) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+@keyframes sf-breathe{0%,100%{opacity:.68;transform:scale(.95)}50%{opacity:1;transform:scale(1.09)}}
+@keyframes sf-float{0%,100%{transform:translateY(2%) scale(.98)}50%{transform:translateY(-2%) scale(1.015)}}
+@keyframes sf-sheen{0%{opacity:0;transform:translateX(-70%) rotate(24deg)}8%{opacity:.86}29%,100%{opacity:0;transform:translateX(70%) rotate(24deg)}}
+@keyframes sf-gradient{0%,100%{opacity:0}50%{opacity:.9}}
+@keyframes sf-orbit{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+@keyframes sf-dots{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -20% 0 0)}}
+@keyframes sf-drift{
+  0%{transform:translate3d(-14px,-30px,15px) rotateZ(var(--tilt));opacity:.56}
+  48%{transform:translate3d(17px,0,34px) rotateZ(calc(var(--tilt) + 24deg));opacity:.94}
+  100%{transform:translate3d(-5px,31px,-36px) rotateZ(calc(var(--tilt) + 85deg));opacity:.65}
+}
+@keyframes sf-turn{from{transform:rotateX(12deg) rotateY(-48deg)}to{transform:rotateX(60deg) rotateY(38deg)}}
+@keyframes sf-lights{from{transform:translateY(9px);opacity:.4}to{transform:translateY(-18px);opacity:1}}
+@keyframes sf-pop{0%{transform:scale(.88)}65%{transform:scale(1.055)}100%{transform:scale(1)}}
+@keyframes sf-seal{from{transform:rotate(-90deg) scale(1);opacity:1}to{transform:rotate(0) scale(.72);opacity:0}}
+@keyframes sf-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sf-burst{from{opacity:0;transform:translateY(12px) scale(.65)}28%{opacity:1}to{opacity:0;transform:translateY(-28px) scale(1.1)}}
+@media(max-width:680px){
+  .studio .sf-drift:nth-of-type(4),.studio .sf-drift:nth-of-type(6){display:none}
+  .studio .sf-drift:nth-of-type(5){--x:9%}
+  .studio .sf-drift:nth-of-type(8){--x:89%}
+  .studio .sf-drift:nth-of-type(3){--x:5%}
+  .studio .sf-drift:nth-of-type(7){--x:87%}
+}
+@media(max-height:330px){
+  .studio[data-motion][data-layout=zone] main{padding-block:6px}
+  .studio[data-motion][data-layout=zone] #drop{padding:0;gap:2px}
+  .studio[data-layout=zone] #sf-scene{--diameter:clamp(58px,calc(100vh - 169px),132px);gap:3px}
+  .studio[data-layout=zone] #sf-scene{font-size:26px}
+  .studio[data-motion][data-layout=zone] #sf-scene:not([data-measured]) + #status{translate:0 -14px}
+  .studio[data-motion][data-layout=zone] #cancel{margin-top:2px;padding:3px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio[data-motion] :is(#sf-scene,#sf-scene *,#status),.studio[data-motion] main::before,
+  .studio[data-motion] #status::after,.studio[data-motion] .sf-brand::after,.studio[data-motion] .sf-burst i::before{
+    animation:none!important;transition:none!important;
+  }
+  .studio[data-motion=done] :is(.sf-ring,.sf-burst){display:none}
+  .studio[data-motion] .sf-drift{transform:rotate(var(--tilt))}
+  .studio[data-motion] .sf-flow{opacity:.28}
+}
+
+/* Caption controls live only in the private extension frame. */
+.studio #credit{font-size:13px;width:min(100%,460px);margin:0 auto;color:#392664}
+#credit summary{cursor:pointer;font-weight:600;color:#6030bc}
+#creditFlag{font-size:11px;background:#ece4ff;border-radius:10px;padding:2px 7px}
+#credit .creditBody{text-align:left;padding:7px 12px;background:#ffffffde;border:1px solid #e7deff;border-radius:12px;margin-top:5px}
+#credit label{margin:4px 0;cursor:pointer}
+#credit small{display:block;margin-left:32px;color:#685984;font-size:12px}
+#creditPreview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:105px;overflow:auto;padding:6px 9px;border-radius:8px;background:#f4f0ff;color:#402079}
+#credit .row{gap:5px;justify-content:flex-start}
+#credit button{font-size:13px;padding:5px 8px;margin-top:5px}
+.studio[data-review][data-state=accepted] #drop{display:none}
+.studio[data-review] #credit summary{display:none}
+.studio[data-review] #credit .creditBody{margin:0}
+.studio:has(#credit[open]):not([data-review]) #drop{min-height:100px}
+
+
+
