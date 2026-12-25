@@ -1,0 +1,28 @@
+html,body{background:transparent;margin:0;padding:0}
+body{font-size:14px;line-height:1.55;padding:5px}
+main{padding:14px 18px;border-radius:18px;border:1px solid #d9cafb;background:linear-gradient(115deg,#fff,#fbf9ff);box-shadow:0 2px 5px #5e28c013}
+header,.line,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:flex-start}
+header strong{font-size:22px}
+header small{margin-left:auto;font-size:12px;background:#eee8ff;color:#50219b;padding:4px 10px;border-radius:20px;font-weight:800}
+#method{font-size:13px;border-left:1px solid #ddd5ef;padding-left:10px}
+#pick{margin-top:10px;display:flex;align-items:center;width:100%;gap:16px;padding:14px 18px;text-align:left;color:#5625b2;background:#f6f2ff;border:1.5px dashed #9e7ff4}
+#pick:hover,#pick.drag{background:#eee6ff;border-color:#6321d6}
+#pick svg{width:38px;height:38px;padding:8px;border-radius:12px;flex:none;stroke:white;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none;background:linear-gradient(135deg,#8b5cf6,#6424ca)}
+#title{font-size:16px}
+#hint{display:block;font-size:13px;font-weight:600;color:#493870}
+#warning{margin:10px 0 0;color:#72440d;font-size:12.5px;border-left:3px solid #eeb04d;padding:5px 10px;background:#fff9ec;border-radius:4px 10px 10px 4px}
+#work{margin:12px 0;padding:12px 16px;background:#f4f0ff;border-radius:14px}
+.line{justify-content:space-between}
+#filename{max-width:80%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:700}
+time,#percent{font-variant-numeric:tabular-nums}
+#stage,#percent{color:#5b24b7}
+progress{width:100%;height:10px;accent-color:#7c3aed;border:0;border-radius:10px;overflow:hidden;margin:9px 0 5px}
+progress::-webkit-progress-bar{background:#e1d6ff}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#7c3aed,#a78bfa);border-radius:10px}
+progress:indeterminate::-webkit-progress-bar{background:repeating-linear-gradient(110deg,#c4acf9 0 8px,#e5d9ff 8px 16px)}
+#message:not(:empty){margin:8px 0;color:#663215;font-weight:700}
+[data-state=accepted] #stage,[data-state=accepted] #message{color:#096b4f}
+.actions>*{width:auto;font-size:13px;padding:7px 14px}
+#cancel{border-color:#ecc5d0;color:#9a2241}
+@media(max-width:520px){main{padding:12px}header small{margin-left:0}#pick{gap:10px;padding:10px}#pick svg{width:30px;height:30px}#method{border:0;padding:0}}

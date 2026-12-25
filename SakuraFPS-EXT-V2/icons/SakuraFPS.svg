@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="SakuraFPS">
+  <rect width="1024" height="1024" fill="#F1EBFF"/>
+  <circle cx="512" cy="512" r="488" fill="#F1EBFF" stroke="#E1D6FF" stroke-width="5"/>
+  <path id="monogram" fill="#7C3AED" fill-rule="evenodd" d="M 824 284
+L 752 388
+H 442
+C 427 388 414 401 414 416
+C 414 428 423 438 438 438
+H 669
+C 733 438 780 491 780 562
+C 780 659 710 740 624 740
+H 200
+L 272 636
+H 582
+C 597 636 610 623 610 608
+C 610 596 601 586 586 586
+H 355
+C 291 586 244 533 244 462
+C 244 365 314 284 400 284
+Z
+M 486 466 L 571 512 L 486 558 Z"/>
+</svg>

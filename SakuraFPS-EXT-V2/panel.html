@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SakuraFPS · TikTok Studio</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js"></script>
+</head>
+<body>
+<main>
+<header><img src="icons/SakuraFPS.svg" width="34" height="34" alt=""><strong>Sakura<span>FPS</span></strong><b id="method"></b><small id="auto"></small></header>
+<div id="controls" hidden>
+<button type="button" id="pick" aria-describedby="hint warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></svg><span><b id="title"></b><span id="hint"></span></span></button>
+<input type="file" id="file" accept="video/*,.mkv,.mp4,.webm,.mov,.m4v,.avi,.ts,.3gp,.flv,.mpg,.mpeg,.mts,.m2ts,.wmv,.h264,.h265,.hevc,.vob,.mxf,.ogv" hidden>
+<div id="work" hidden>
+<div class="line"><bdi id="filename"></bdi><time id="elapsed"></time></div>
+<div class="line"><strong id="stage" role="status"></strong><b id="percent"></b></div>
+<progress id="progress" aria-labelledby="stage" max="100"></progress>
+<small id="stats"></small>
+</div>
+<div id="message" role="status"></div>
+<div class="actions">
+<button id="cancel" hidden></button><button class="primary" id="start" hidden></button>
+<button class="primary" id="use" hidden></button><a id="save" hidden download></a><button id="reset" hidden></button>
+</div>
+<aside role="note" id="warning" tabindex="0">វិធីទាំងពីរកែប្រែកញ្ចប់សំឡេង AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ។ កម្មវិធីខ្លះអាចចាក់សំឡេងនៅចុងវីដេអូមានបញ្ហា។ សូមរក្សាឯកសារដើម ហើយសាកស្ដាប់ផ្នែកចុងក្រោយមុនបង្ហោះ។</aside>
+</div>
+<p id="boot" role="status">កំពុងភ្ជាប់ SakuraFPS…</p>
+</main>
+</body>
+</html>

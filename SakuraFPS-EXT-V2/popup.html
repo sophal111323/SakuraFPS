@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SakuraFPS · Assistant</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
+</head>
+<body>
+<header><img src="icons/SakuraFPS.svg" width="38" height="38" alt=""><strong>Sakura<span>FPS</span></strong><small>v2.0.1</small><button id="lang" lang="en">English</button></header>
+<main>
+<section>
+<label class="toggle"><b data-en="TikTok assistant">ជំនួយការ TikTok</b><input id="enable" type="checkbox" role="switch"></label>
+<label class="toggle"><b lang="en">Auto Processing</b><input id="autoProcess" type="checkbox" role="switch"></label>
+<label class="toggle"><b lang="en">Auto Attach</b><input id="autoAttach" aria-describedby="consent" type="checkbox" role="switch"></label>
+<small id="consent" data-en="Auto Attach sends your processed MP4 to TikTok and may start uploading immediately. You click Post.">Auto Attach បញ្ជូន MP4 ដែលរួចរាល់ទៅ TikTok ហើយអាចចាប់ផ្ដើមបង្ហោះភ្លាម។ អ្នកចុច Post ផ្ទាល់។</small>
+<small id="page" role="status"></small>
+</section>
+<fieldset id="methods">
+  <legend data-en="Method">វិធីរៀបចំ</legend>
+  <label><input type="radio" name="method" value="obx" checked><span>SakuraFPS<small data-en="Copy compatible video">រក្សាវីដេអូដែលត្រូវគ្នា</small></span></label>
+  <label><input type="radio" name="method" value="optimize"><span>SakuraFPS + Optimize<small data-en="Reduce bitrate when needed">បន្ថយ Bitrate បើចាំបាច់</small></span></label>
+</fieldset>
+<button class="primary" id="upload" data-en="Open TikTok Studio">បើក TikTok Studio</button>
+<label class="toggle"><span data-en="Caption credit">ឥណទានក្នុងចំណងជើង</span><input id="caption" type="checkbox"></label>
+<button id="copy" data-en="Copy #SakuraFPS" hidden>ចម្លង #SakuraFPS</button>
+<div class="links"><button id="open" data-en="Optional local Studio">Studio បម្រុង</button><button id="site">SakuraFPS ↗</button></div>
+<details id="help"><summary data-en="Features & help">មុខងារ និងជំនួយ</summary>
+<p data-en="Both methods run offline in Studio. Keep the tab open. Compatible MP4 video is copied. Other formats may require conversion. Silent clips get silent AAC.">វិធីទាំងពីរដំណើរការក្រៅបណ្ដាញក្នុង Studio។ សូមបើកផ្ទាំងនេះទុក។ កម្មវិធីចម្លងវីដេអូ MP4 ដែលត្រូវគ្នា ហើយអាចបម្លែងទម្រង់ផ្សេង។ វីដេអូគ្មានសំឡេងទទួលបាន AAC ស្ងាត់។</p>
+<p data-en="Optimize targets 7–10 Mbps and can lose detail. It skips encoding at or below target when compatible. MP4 checks cannot guarantee audio playback, more FPS or TikTok quality.">Optimize មានគោលដៅ 7–10 Mbps ហើយអាចបាត់ព័ត៌មានលម្អិត។ វារំលងការអ៊ិនកូដបើ Bitrate មិនលើសគោលដៅ និងវីដេអូត្រូវគ្នា។ ការពិនិត្យ MP4 មិនធានាការចាក់សំឡេង កំណើន FPS ឬគុណភាពលើ TikTok ទេ។</p>
+<p data-en="Both methods change the last four AAC packets of the first audio track. Some players may have trouble with the ending. Keep the original and listen to the end before posting.">វិធីទាំងពីរកែប្រែកញ្ចប់សំឡេង AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ។ កម្មវិធីខ្លះអាចចាក់សំឡេងនៅចុងវីដេអូមានបញ្ហា។ សូមរក្សាឯកសារដើម ហើយសាកស្ដាប់ផ្នែកចុងក្រោយមុនបង្ហោះ។</p>
+<p data-en="On TikTok Studio Upload, enable the assistant. Use the purple SakuraFPS picker for private local processing. Auto Attach can start an upload immediately. Only you click Post.">នៅលើទំព័របង្ហោះ TikTok Studio បើកជំនួយការ រួចប្រើប្រអប់ស្វាយ SakuraFPS ដើម្បីរៀបចំក្នុងឧបករណ៍។ Auto Attach អាចចាប់ផ្ដើមបង្ហោះភ្លាមៗ។ អ្នកចុច Post ផ្ទាល់។</p>
+<small>Developed by SakuraAPI</small></details>
+</main></body></html>

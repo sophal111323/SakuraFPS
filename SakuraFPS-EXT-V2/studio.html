@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SakuraFPS · Studio</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><img src="icons/SakuraFPS.svg" width="38" height="38" alt=""><strong>Sakura<span>FPS</span></strong><small>v2.0.1</small><button id="lang" lang="en">English</button></header>
+<main>
+<div class="title"><h1 data-en="Local Studio">Studio លើឧបករណ៍</h1><span class="status" id="state" role="status"></span></div>
+<div class="columns">
+<section>
+<h2 data-en="Source video">វីដេអូដើម</h2>
+<input id="file" type="file" accept="video/*,.mkv,.mov,.avi,.ts,.m4v,.wmv,.flv,.webm,.3gp,.mts,.m2ts,.ogv,.vob,.mxf,.hevc,.h264,.h265" hidden>
+<button id="pick"><img src="icons/SakuraFPS-favicon.svg" width="42" height="42" alt=""><b data-en="Choose video">ជ្រើសរើសវីដេអូ</b><small data-en="or drop one file here">ឬអូសឯកសារមួយមកទីនេះ</small></button>
+<div id="source" hidden>
+<bdi id="filename"></bdi>
+<video id="original" controls muted playsinline preload="metadata" aria-label="Source"></video>
+<small class="preview" hidden data-en="Preview unavailable. Check playback in another player.">មិនអាចមើលជាមុនបានទេ។ សូមសាកចាក់ក្នុងកម្មវិធីផ្សេង។</small>
+<p id="meta"></p>
+</div>
+</section>
+<section>
+<fieldset id="methods">
+  <legend data-en="Method">វិធីរៀបចំ</legend>
+  <label><input type="radio" name="method" value="obx" checked><span>SakuraFPS<small data-en="Copy compatible video">រក្សាវីដេអូដែលត្រូវគ្នា</small></span></label>
+  <label><input type="radio" name="method" value="optimize"><span>SakuraFPS + Optimize<small data-en="Reduce bitrate when needed">បន្ថយ Bitrate បើចាំបាច់</small></span></label>
+</fieldset>
+<p id="plan"></p>
+<div id="warning" hidden><aside tabindex="0" role="note"><span data-en="Both methods change the last four AAC packets of the first audio track. Some players may have trouble with the ending. Keep the original and listen to the end before posting.">វិធីទាំងពីរកែប្រែកញ្ចប់សំឡេង AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ។ កម្មវិធីខ្លះអាចចាក់សំឡេងនៅចុងវីដេអូមានបញ្ហា។ សូមរក្សាឯកសារដើម ហើយសាកស្ដាប់ផ្នែកចុងក្រោយមុនបង្ហោះ។</span> <button class="help" data-en="Help">ជំនួយ</button></aside></div>
+<div id="job" hidden>
+<progress max="1" aria-labelledby="phase"></progress>
+<div class="title"><b id="phase"></b><b id="percent"></b></div>
+</div>
+<p role="alert" id="error"></p>
+<div class="title"><button class="primary" id="start" aria-describedby="warning" disabled data-en="Start">ចាប់ផ្ដើម</button>
+<button id="cancel" hidden data-en="Cancel">បោះបង់</button><time id="elapsed" role="timer"></time></div>
+</section>
+</div>
+<section id="result" hidden>
+<h2 id="heading" tabindex="-1"></h2>
+<bdi id="name"></bdi>
+<div class="columns">
+<div>
+<video controls playsinline muted preload="metadata" id="output" aria-label="MP4"></video>
+<small class="preview" hidden data-en="Preview unavailable. Check playback in another player.">មិនអាចមើលជាមុនបានទេ។ សូមសាកចាក់ក្នុងកម្មវិធីផ្សេង។</small>
+<p id="sizes"></p><p id="after"></p>
+</div>
+<div>
+<aside id="result-warning" tabindex="0" role="note"><span data-en="Both methods change the last four AAC packets of the first audio track. Some players may have trouble with the ending. Keep the original and listen to the end before posting.">វិធីទាំងពីរកែប្រែកញ្ចប់សំឡេង AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ។ កម្មវិធីខ្លះអាចចាក់សំឡេងនៅចុងវីដេអូមានបញ្ហា។ សូមរក្សាឯកសារដើម ហើយសាកស្ដាប់ផ្នែកចុងក្រោយមុនបង្ហោះ។</span> <button class="help" data-en="Help">ជំនួយ</button></aside>
+<a id="save" aria-describedby="result-warning" class="primary" download data-en="Download MP4">ទាញយក MP4</a>
+<small data-en="Manual option — Download MP4 → Open TikTok Studio → select the saved file yourself.">ជម្រើសដោយដៃ — ទាញយក MP4 → បើក TikTok Studio → ជ្រើសឯកសារដែលបានរក្សាទុក។</small>
+</div>
+</div></section>
+<div class="links"><button id="upload" data-en="Open TikTok Studio">បើក TikTok Studio</button><button id="site">SakuraFPS ↗</button></div>
+<details id="help"><summary data-en="Features & help">មុខងារ និងជំនួយ</summary>
+<p data-en="Both methods run offline in Studio. Keep the tab open. Compatible MP4 video is copied. Other formats may require conversion. Silent clips get silent AAC.">វិធីទាំងពីរដំណើរការក្រៅបណ្ដាញក្នុង Studio។ សូមបើកផ្ទាំងនេះទុក។ កម្មវិធីចម្លងវីដេអូ MP4 ដែលត្រូវគ្នា ហើយអាចបម្លែងទម្រង់ផ្សេង។ វីដេអូគ្មានសំឡេងទទួលបាន AAC ស្ងាត់។</p>
+<p data-en="Optimize targets 7–10 Mbps and can lose detail. It skips encoding at or below target when compatible. MP4 checks cannot guarantee audio playback, more FPS or TikTok quality.">Optimize មានគោលដៅ 7–10 Mbps ហើយអាចបាត់ព័ត៌មានលម្អិត។ វារំលងការអ៊ិនកូដបើ Bitrate មិនលើសគោលដៅ និងវីដេអូត្រូវគ្នា។ ការពិនិត្យ MP4 មិនធានាការចាក់សំឡេង កំណើន FPS ឬគុណភាពលើ TikTok ទេ។</p>
+<p data-en="Both methods change the last four AAC packets of the first audio track. Some players may have trouble with the ending. Keep the original and listen to the end before posting.">វិធីទាំងពីរកែប្រែកញ្ចប់សំឡេង AAC ចំនួន ៤ ចុងក្រោយនៃខ្សែសំឡេងទីមួយ។ កម្មវិធីខ្លះអាចចាក់សំឡេងនៅចុងវីដេអូមានបញ្ហា។ សូមរក្សាឯកសារដើម ហើយសាកស្ដាប់ផ្នែកចុងក្រោយមុនបង្ហោះ។</p>
+<p data-en="On TikTok Studio Upload, enable the assistant. Use the purple SakuraFPS picker for private local processing. Auto Attach can start an upload immediately. Only you click Post.">នៅលើទំព័របង្ហោះ TikTok Studio បើកជំនួយការ រួចប្រើប្រអប់ស្វាយ SakuraFPS ដើម្បីរៀបចំក្នុងឧបករណ៍។ Auto Attach អាចចាប់ផ្ដើមបង្ហោះភ្លាមៗ។ អ្នកចុច Post ផ្ទាល់។</p>
+<small>Developed by SakuraAPI</small></details>
+</main></body></html>
